@@ -2,7 +2,7 @@
 import { h, loadPassed, resetProgress, stagger, enter, grow, hoverLift, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
 import { renderPythonLab } from "./python-view.js";
-import { renderBits } from "./bits.js";
+import { renderBits } from "./bits.js?v=2";
 import { renderTerminal } from "./terminal-view.js";
 
 const view = document.getElementById("view");

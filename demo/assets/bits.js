@@ -2,17 +2,36 @@
 import { h, markPassed, loadPassed, stagger, pop, shake, bump } from "./ui.js";
 
 const PLACES = [128, 64, 32, 16, 8, 4, 2, 1];
-const TARGETS = [5, 12, 37, 200];
+// Four targets that get harder: one from each range, so every new set still teaches small to big.
+const RANGES = [[3, 15], [16, 63], [64, 127], [128, 254]];
+const pick = ([lo, hi]) => lo + Math.floor(Math.random() * (hi - lo + 1));
+const newTargets = () => RANGES.map(pick);
 
 export function renderBits() {
   const bits = PLACES.map(() => 0);
   let round = 0;
+  let TARGETS = newTargets();
   const value = () => bits.reduce((sum, b, i) => sum + b * PLACES[i], 0);
 
   const total = h("output", { class: "bits-total", "aria-live": "polite" }, "0");
   const sum = h("p", { class: "bits-sum" });
   const goal = h("p", { class: "bits-goal" });
-  const progress = h("ol", { class: "rounds", "aria-label": "Targets" }, TARGETS.map((t) => h("li", {}, String(t))));
+  const progress = h("ol", { class: "rounds", "aria-label": "Targets" });
+  const fillTargets = () => progress.replaceChildren(...TARGETS.map((t) => h("li", {}, String(t))));
+  fillTargets();
+  const refresh = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, "New numbers");
+  refresh.addEventListener("click", () => {
+    TARGETS = newTargets();
+    round = 0;
+    bits.fill(0);
+    fillTargets();
+    question.hidden = true;
+    done.hidden = true;
+    answer.value = "";
+    feedback.textContent = "";
+    update();
+    stagger(progress.children, { y: 12 });
+  });
   const done = h("div", { class: "pass-banner", hidden: true, role: "status" });
 
   const question = h("div", { class: "bits-q", hidden: true },
@@ -96,7 +115,7 @@ export function renderBits() {
         sum,
       ),
       goal,
-      progress,
+      h("div", { class: "row rounds-row" }, progress, refresh),
       question,
       done,
     ),
