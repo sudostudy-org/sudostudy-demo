@@ -10,3 +10,7 @@ CompTIA and Security+ are trademarks of CompTIA, Inc.
 
 ATT&CK(R) is a registered trademark of The MITRE Corporation.
 ATT&CK content is (c) The MITRE Corporation and is used under its terms of use.
+
+Third-party files in demo/ keep their own licenses:
+- demo/pyodide/: Pyodide 314.0.8, Mozilla Public License 2.0 (source: https://github.com/pyodide/pyodide)
+- demo/assets/motion.js: Motion 15.0.2, MIT License (demo/assets/motion-LICENSE.md)

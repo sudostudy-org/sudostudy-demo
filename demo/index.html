@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SudoStudy demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Try SudoStudy's Python, computer science and cybersecurity labs in the browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/demo.css?v=1">
+  <link rel="modulepreload" href="assets/app.js?v=1">
+  <script src="assets/motion.js?v=1" defer></script>
+  <script type="module" src="assets/app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the activity</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#home" aria-label="SudoStudy demo home"><img src="../assets/logo-transparent.png?v=2" alt="SudoStudy" width="141" height="30"></a>
+      <nav class="nav" aria-label="Demo">
+        <a href="#home" data-nav="home">Overview</a>
+        <a href="#python/variables" data-nav="python">Python labs</a>
+        <a href="#bits" data-nav="bits">Binary</a>
+        <a href="#terminal" data-nav="terminal">Terminal lab</a>
+        <a href="#teachers" data-nav="teachers">For teachers</a>
+      </nav>
+      <span class="demo-pill">Demo</span>
+    </div>
+  </header>
+
+  <main class="main" id="view" tabindex="-1">
+    <noscript><p>The demo needs JavaScript turned on.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <p>Your code runs in your own browser. Nothing you type is sent anywhere. Your code and which activities you passed are saved only on this device.</p>
+    <p>Python runs on <a href="https://pyodide.org">Pyodide</a> (MPL 2.0), served from this site. Animations use <a href="https://motion.dev">Motion</a> (MIT).</p>
+    <p>&copy; 2026 SudoStudy. All rights reserved.</p>
+  </footer>
+</body>
+</html>
