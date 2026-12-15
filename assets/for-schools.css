@@ -1,0 +1,96 @@
+/* /for-schools/ page. Builds on home.css tokens; sections here are text, so they
+   get less padding than the home page's full-height sections. */
+
+.fs { padding: 64px 0 96px; }
+
+.fs-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.fs-body { max-width: 760px; }
+
+.fs-toc {
+  position: sticky;
+  top: 88px; /* clears the sticky navbar */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.fs-toc-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); }
+.fs-toc a:hover, .fs-toc a:focus-visible { color: var(--text-primary); }
+
+.fs a:focus-visible, .fs-toc a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+
+.fs-body p a, .fs-list a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+.fs-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.fs-legend li { display: flex; align-items: center; gap: 8px; }
+
+.fs-updated { margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+
+.fs-section {
+  padding: 40px 0 0;
+  border-bottom: none;
+  scroll-margin-top: 80px;
+}
+.fs-section h2 { font-size: clamp(1.35rem, 2.4vw, 1.6rem); }
+.fs-section > p { color: var(--text-secondary); margin-bottom: 16px; }
+
+.fs-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.fs-list li {
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+.fs-list li .fs-tag { margin-right: 8px; }
+
+.fs-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.fs-now { background: var(--green-soft); color: var(--green); }
+.fs-pilot { background: var(--amber-soft); color: var(--amber); }
+
+.fs-terms { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.fs-terms > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 14px 16px; background: var(--bg-card); }
+.fs-terms > div + div { border-top: 1px solid var(--border); }
+.fs-terms dt { font-weight: 600; color: var(--text-primary); }
+.fs-terms dd { color: var(--text-secondary); }
+
+.fs-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.fs-table th, .fs-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.fs-table th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.fs-table td { color: var(--text-secondary); }
+.fs-table td:first-child { color: var(--text-primary); font-weight: 500; }
+
+@media (max-width: 860px) {
+  .fs { padding-top: 40px; }
+  .fs-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .fs-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+  .fs-toc-title { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .fs-terms > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
