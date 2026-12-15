@@ -29,6 +29,14 @@ form.querySelector('.copy').addEventListener('click', async () => {
 });
 form.hidden = false;
 
+// The page list is a sidebar on wide screens and folds away on narrow ones.
+const list = document.querySelector('.toc details');
+const folded = matchMedia('(max-width: 900px)');
+function fold() { list.open = !folded.matches; }
+fold();
+folded.addEventListener('change', fold);
+list.addEventListener('click', event => { if (event.target.closest('a')) fold(); });
+
 const links = [...document.querySelectorAll('.toc a')];
 function markSection(){
   const visible = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 125);

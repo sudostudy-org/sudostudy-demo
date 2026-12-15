@@ -36,6 +36,8 @@ From the cybersecurity labs and the study tools in the demo.
 
 sudostudy.org is plain HTML, CSS and JavaScript with no build step. Waitlist signups go to a Google Form. Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
 
+Every page repeats the same header and footer, styled by `assets/site-nav.css`, which also holds the shared brand colors. Change them in all five `index.html` files together, and raise the `?v=` number on any CSS or JavaScript file you edit.
+
 ## Roadmap
 
 - [x] Hands-on labs in a simulated terminal, challenges, spaced-repetition study tools

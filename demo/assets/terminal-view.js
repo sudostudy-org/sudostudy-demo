@@ -1,5 +1,6 @@
 // Cybersecurity lab: fix a file's permissions in a simulated Linux terminal. Nothing runs on a real machine.
 import { h, markPassed, loadPassed, stagger, pop, shake, enter } from "./ui.js";
+import { jump } from "./jump.js";
 import { newWorld, run, complete, fileState } from "./shell.js";
 import { labSteps, labCommands, cheatSheet } from "./lab-guide.js";
 
@@ -37,7 +38,7 @@ export function renderTerminal() {
   // ----- terminal -----
   const screen = h("div", { class: "term-screen", role: "log", "aria-live": "polite", "aria-label": "Terminal output" });
   const prompt = h("span", { class: "term-prompt" });
-  const input = h("input", { class: "term-input", "aria-label": "Type a command, then press Enter. Press Escape, then Tab, to leave.", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+  const input = h("input", { class: "term-input", placeholder: "Type a command", "aria-label": "Type a command, then press Enter. Press Escape, then Tab, to leave.", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
   const setPrompt = () => { prompt.textContent = `learner@lab:${world.cwd.replace("/home/learner", "~")}$ `; };
   const print = (text, cls) => screen.append(h("div", { class: "term-line " + (cls || "") }, text));
   print("Type help for this lab's commands. Tab completes names, Up and Down walk your history.", "dim");
@@ -117,7 +118,7 @@ export function renderTerminal() {
           : "Right. You made report the owner, so Linux used the owner bits. On a shared server, changing the group is usually safer than handing over ownership.";
         feedback.className = "feedback ok";
         markPassed("terminal");
-        done.replaceChildren(h("strong", {}, "Lab passed"), h("span", {}, "See what a teacher sees for a class like this."), h("a", { class: "btn btn-primary btn-sm", href: "#teachers" }, "For teachers"));
+        done.replaceChildren(h("strong", {}, "Lab passed"), h("span", {}, "See what a teacher sees for a class like this."), h("a", { class: "btn btn-primary btn-sm", href: "#teachers" }, "View a sample class"));
         done.hidden = false;
         pop(done);
       } else {
@@ -155,5 +156,8 @@ export function renderTerminal() {
   );
   refreshObjectives();
 
-  return h("div", { class: "split" }, guide, h("section", { class: "pane work", "aria-label": "Terminal" }, terminal, question, done, cmdDialog, cheatDialog));
+  const work = h("section", { class: "pane work", "aria-label": "Terminal" }, terminal, question, done, cmdDialog, cheatDialog);
+  guide.querySelector("h1").after(jump(work, "Go to terminal \u2193"));
+  work.prepend(jump(guide, "Back to steps \u2191"));
+  return h("div", { class: "split" }, guide, work);
 }

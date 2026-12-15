@@ -1,58 +1,100 @@
-/* Shared header: Home, audience pages, Sign in and Join the waitlist. */
-.site{position:sticky;top:0;z-index:6;background:#0b101efa;border-bottom:1px solid #293249;color:#f9fbff;font:600 1rem/1.35 Figtree,system-ui,sans-serif}
-.site [hidden]{display:none!important}
-.site .mast,.site .actions-site,.site #navigation{display:flex;align-items:center}
-.site .mast{width:min(92%,1200px);margin:auto;min-height:74px;justify-content:space-between;gap:12px}
-.site .actions-site{gap:10px}
-.site #navigation{gap:clamp(14px,1.9vw,28px)}
-.site a,.site button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;color:inherit;white-space:nowrap;transition:background .18s,color .18s}
-.site .mark img{display:block;width:141px;height:auto}
-.site a:hover,.site #navigation [aria-current]{color:#ffafa4}
-.site #navigation [aria-current]{box-shadow:inset 0 -2px #ff746d}
-.site .actions-site a,.site #menu{padding:0 16px;border:1px solid #47516b;border-radius:10px;font:700 1rem Figtree,system-ui,sans-serif}
-.site #menu,.site .signin:hover{background:#1c2942}
-.site .actions-site .wait{background:#c52b3c;border-color:transparent;color:white}
-.site .actions-site .wait:hover{background:#d32c40}
-.site :focus-visible{outline:3px solid #ffdc94;outline-offset:2px}
-.site .sub{background:#121c30;border-top:1px solid #26304a}
-.site .sub .nav{margin:auto;width:min(92%,1200px);justify-content:center;gap:12px;padding:3px 0;flex-direction:row}
-.site .sub .nav a{padding-inline:14px;border-radius:6px;font-size:.94rem}
-.site .sub [aria-current]{background:#253451;color:#fff}
-html:has(.sub){scroll-padding-top:138px}
-@media(max-width:1000px){
-.site .mast{flex-wrap:wrap;gap:8px;min-height:66px}
-.site .actions-site{margin-left:auto}
-.site #menu{order:2}
-.site #navigation{order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;max-height:52dvh;overflow:auto;padding-bottom:10px}
-.site #navigation a{justify-content:start;padding-left:12px}
-.site #navigation [aria-current]{box-shadow:inset 3px 0 #ff746d;background:#162238}
-.site .sub .nav{width:98%;gap:0;justify-content:space-evenly}
-.site .sub .nav a{padding-inline:4px;font-size:clamp(.76rem,3.5vw,.94rem)}
+/* Shared by every page: brand values, the header and the footer. */
+:root{
+--accent:#ffa591;--link:#ffab9e;--dot:#ff5f5c;--ring:#ffdc94;
+--code:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+--mast:74px;
 }
-@media(max-width:540px){
-.site .mast{width:96%;gap:4px}
-.site .mark img{width:clamp(92px,28vw,136px)}
-.site .actions-site{gap:4px}
-.site .actions-site a,.site #menu{font-size:.84rem;padding-inline:7px}
-.site .wait .article{display:none}
-}
-@media(max-width:370px){.site .actions-site a,.site #menu{font-size:.76rem;padding-inline:5px}}
-@media(prefers-reduced-motion:reduce){.site a,.site button{transition:none}}
-.site .sub a:last-child{text-transform:capitalize}@media(max-width:480px){.site .sub a:last-child span{display:none}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--mast) + 14px)}
 
+/* ---------- header ---------- */
+.site{position:sticky;top:0;z-index:6;background:#0b101e;border-bottom:1px solid #293249;color:#f9fbff;font:600 1rem/1.35 Figtree,system-ui,sans-serif}
+.site [hidden]{display:none!important}
+.site .mast,.site .quick,.site #navigation{display:flex;align-items:center}
+.site .mast{width:min(92%,1200px);height:var(--mast);margin:auto;justify-content:space-between;gap:12px}
+.site .quick{gap:10px}
+.site #navigation{gap:clamp(14px,1.9vw,28px)}
+.site a,.site button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;min-width:44px;color:inherit;white-space:nowrap;transition:background-color .18s,color .18s}
+.site .mark img{display:block;width:141px;height:auto}
+.site a:hover,.site #navigation [aria-current],.site .mobile-home[aria-current]{color:#ffafa4}
+.site #navigation [aria-current]{box-shadow:inset 0 -2px #ff746d}
+.site .signin,.site .wait{padding:0 16px;border:1px solid #47516b;border-radius:10px;font-weight:700}
+.site .signin:hover{background:#1c2942}
+.site .wait{background:#c52b3c;border-color:transparent;color:white}
+.site .wait:hover{background:#d42b3f;color:white}
 .site .mobile-home{display:none}
+.site #menu{padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+.site #menu:hover{background:#1c2942}
+.site #menu path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.site #menu[aria-expanded=false] .cross,.site #menu[aria-expanded=true] .bars{display:none}
+.site :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+
+/* Demo tabs */
+.site .sub{background:#121c30;border-top:1px solid #26304a}
+.site .sub .nav{margin:auto;width:min(92%,1200px);display:flex;justify-content:center;gap:12px;padding:3px 0;overflow-x:auto;scrollbar-width:none}
+.site .sub .nav a{padding-inline:14px;border-radius:6px;font-size:.94rem}
+.site .sub [aria-current]{background:#253451;color:#fff;box-shadow:inset 0 -2px #ff746d}
+.site .sub a:focus-visible{outline-offset:-3px}
+html:has(.sub){scroll-padding-top:calc(var(--mast) + 66px)}
+
+@media(min-width:1100px){.site .mast{width:min(88%,1200px)}}
 @media(max-width:1000px){
- .site #navigation .home-tab{display:none}
- .site .mobile-home{display:inline-flex;padding-inline:6px}
- .site .mobile-home[aria-current]{color:#ffafa4;box-shadow:inset 0 -2px #ff746d}
+:root{--mast:60px}
+.site .mast{width:88%}
+.site .quick{gap:6px;margin-right:-10px}
+.site .mobile-home{display:inline-flex;padding:0 10px}
+.site .mobile-home[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.site .signin{border:0;padding:0 10px;font-weight:600}
+.site .signin:hover{background:none}
+.site #navigation .home-tab{display:none}
+/* Without scripts the links simply wrap under the header row. */
+.site .mast:has(#navigation:not(.drop)){height:auto;flex-wrap:wrap}
+.site #navigation:not(.drop){order:3;flex-wrap:wrap}
+/* With scripts the menu opens over the page, so nothing underneath moves. */
+.site #navigation.drop{position:absolute;z-index:1;top:var(--mast);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 6% 14px;background:#0b101e;border-block:1px solid #293249;box-shadow:0 24px 40px #04071299;max-height:calc(100vh - var(--mast));max-height:calc(100dvh - var(--mast));overflow:auto;overscroll-behavior:contain}
+.site #navigation.drop a{justify-content:start;min-height:48px}
+.site #navigation.drop a+a+a{border-top:1px solid #1d2740}
+.site #navigation.drop [aria-current]{box-shadow:none}
+.site .drop [aria-current]::after{content:"";width:7px;height:7px;margin-left:10px;border-radius:50%;background:#ff746d}
+.site .sub .nav{width:100%;gap:0;justify-content:space-evenly;padding-inline:4px}
+.site .sub .nav a{min-width:0;padding-inline:clamp(3px,1.6vw,14px);font-size:.875rem}
 }
-@media(max-width:460px){
- .site .wait .join-verb{display:none}
- .site .actions-site .wait{text-transform:capitalize}
- .site .mobile-home{font-size:.86rem;padding-inline:3px}
+/* Short or narrow screens: in the demo only the tabs stay put, so the labs get the room. */
+@media(max-width:1000px),(max-height:700px){
+.site:has(.sub){top:calc(-1 * var(--mast))}
+.site:has(.mast :focus-visible){top:0}
+html:has(.sub){scroll-padding-top:64px}
 }
-@media(max-width:370px){
- .site .mark img{width:78px}
- .site .mobile-home{font-size:.79rem;padding-inline:2px}
+@media(max-height:480px){:root{--mast:52px}}
+@media(max-width:540px){
+.site .mast{gap:6px}
+.site .mark img{width:clamp(80px,27vw,118px)}
+.site .quick{gap:0}
+.site .mobile-home,.site .signin{padding:0 clamp(4px,1.9vw,9px);font-size:.9375rem}
+.site .wait{padding:0 clamp(9px,3vw,13px);margin-left:clamp(2px,1vw,6px);font-size:.9375rem;min-height:40px;position:relative}
+.site .wait::after{content:"";position:absolute;inset:-3px 0} /* keeps a 44px tap area */
+.site .wait .join-verb{display:none}
+.site .wait{text-transform:capitalize}
 }
-@media(max-width:1000px){.site .mobile-home{margin-left:4px;padding-inline:7px;border-radius:7px;background:#1b263c}.site .mobile-home:hover{background:#263550}}
+@media(max-width:350px){.site .mast{width:94%;gap:2px}.site .mark img{width:78px}.site .mobile-home,.site .signin,.site .wait{font-size:.875rem}.site .mobile-home,.site .signin{padding:0 5px}.site .wait{margin-left:3px;padding:0 9px}}
+
+/* ---------- footer ---------- */
+.site-foot{background:#0b101e;border-top:1px solid #293249;color:#a7b2ca;font:400 1rem/1.55 Figtree,system-ui,sans-serif;padding:30px 0}
+.foot-inner{width:88%;max-width:1200px;margin:auto}
+.foot-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 24px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.site-foot a{color:#d6deee;text-decoration:none;transition:color .18s}
+.site-foot a:hover{color:#ffafa4}
+.site-foot :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.foot-top a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.site-foot .mark img{display:block;width:141px;height:auto}
+.foot-legal{border-top:1px solid #30384b;margin-top:18px;padding-top:18px;font-size:.875rem}
+.foot-legal p{margin:0;color:inherit}
+.foot-legal p+p{margin-top:10px}
+.foot-legal a{text-decoration:underline;text-underline-offset:3px;padding-block:14px}
+@media(max-width:620px){
+.site-foot{padding:18px 0 24px}
+.foot-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 16px}
+.foot-legal{margin-top:10px;padding-top:14px;line-height:1.5}
+}
+@media(max-width:350px){.foot-links{grid-template-columns:auto auto;justify-content:space-between;gap:0 10px}}
+@media(prefers-reduced-motion:reduce){.site a,.site button,.site-foot a{transition:none}}
