@@ -76,7 +76,7 @@
             <li><span class="fs-tag fs-now">In place</span> No ads, and we never sell student data.</li>
             <li><span class="fs-tag fs-now">In place</span> No student data is sent to any AI service. Our development tools only ever see made-up data.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> Built for grades 9 to 12. Our terms are for students 13 and older; any younger student uses SudoStudy only with the school's authorization.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Students and teachers sign in only with their school Google or Microsoft account. There are no SudoStudy passwords.</li>
+            <li><span class="fs-tag fs-pilot">Before the pilot</span> Students and teachers sign in only with their school Google account (Microsoft sign-in is planned). There are no SudoStudy passwords.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> From sign-in we keep only three things: a stable account ID, the school email address and the display name.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> We store final submissions so teachers can grade them. For practice attempts we store counts, such as how many tries, not what the student typed.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> Student data is kept while the district's contract is active. It is deleted within 30 days of the contract ending or of a district request, after the district has exported grades. Security logs are kept 90 days and database backups 7 days.</li>
@@ -87,7 +87,7 @@
         <section id="security" class="fs-section">
           <h2>Security</h2>
           <ul class="fs-list">
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Hosted on Microsoft Azure. Data is encrypted in transit and at rest.</li>
+            <li><span class="fs-tag fs-pilot">Before the pilot</span> Hosted on Google Cloud. Data is encrypted in transit and at rest.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> Each school's data is kept separate, and the server checks every request against the user's school and role. Teachers see only their own classes.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> Answer keys are served only to teachers, and grades are checked on the server.</li>
             <li><span class="fs-tag fs-pilot">Before the pilot</span> If we confirm a breach affecting your students, we notify the district within 72 hours, or sooner if your agreement requires it.</li>
@@ -108,8 +108,8 @@
           <table class="fs-table">
             <thead><tr><th scope="col">Provider</th><th scope="col">What for</th></tr></thead>
             <tbody>
-              <tr><td>Microsoft Azure</td><td>Hosting and database</td></tr>
-              <tr><td>Google</td><td>School sign-in and Google Classroom rosters</td></tr>
+              <tr><td>Google Cloud</td><td>Hosting and database</td></tr>
+              <tr><td>Google</td><td>School sign-in</td></tr>
               <tr><td>Microsoft</td><td>School sign-in, for schools that use Microsoft accounts</td></tr>
               <tr><td>Resend</td><td>Sending email</td></tr>
             </tbody>
