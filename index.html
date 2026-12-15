@@ -3,70 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SudoStudy: computer science and cybersecurity labs for school classrooms</title>
-  <meta name="description" content="Hands-on computer science and cybersecurity labs that run in the browser, with gamified coding for students and simple classroom tools for teachers. Available to schools in early 2027.">
+  <title>SudoStudy | High school computer science labs</title>
+  <meta name="description" content="Try Python, binary and cybersecurity labs in your browser. Explore teacher tools and the planned spring 2027 classroom pilot.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SudoStudy">
-  <meta property="og:title" content="SudoStudy: computer science and cybersecurity labs for school classrooms">
-  <meta property="og:description" content="Hands-on labs and gamified coding for students, and simple classroom tools for teachers. Available to schools in early 2027.">
+  <meta property="og:title" content="SudoStudy | High school computer science labs">
+  <meta property="og:description" content="Try Python, binary and cybersecurity labs in your browser. Explore teacher tools and the planned spring 2027 classroom pilot.">
   <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/home.css?v=4">
+  <link rel="stylesheet" href="assets/classroom-home.css">
   <link rel="stylesheet" href="assets/sky.css">
 </head>
-<body>
-
-  <!-- ===================================================================== -->
-  <!-- STICKY NAVIGATION                                                     -->
-  <!-- ===================================================================== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#students">What students do</a>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a href="#top" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
+      <a class="btn join" href="#join">Join the waitlist</a>
+      <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation" aria-label="Primary">
+        <a href="#students">For students</a>
         <a href="#teachers">For teachers</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#why">Why SudoStudy</a>
+        <a href="for-schools/">For schools</a>
+        <a href="#contact">Contact</a>
+        <a href="demo/">Demo</a>
       </nav>
-
-      <div class="nav-actions">
-        <a href="#join" class="btn btn-primary btn-sm">Join the waitlist</a>
-        <button type="button" class="mobile-menu-btn" aria-controls="mobile-drawer" aria-expanded="false" data-menu-toggle>Menu</button>
-      </div>
-    </div>
-
-    <div id="mobile-drawer" class="mobile-drawer">
-      <a href="#students">What students do</a>
-      <a href="#teachers">For teachers</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#why">Why SudoStudy</a>
-      <div class="mobile-drawer-actions">
-        <a href="#join" class="u1 btn btn-primary btn-sm">Join the waitlist</a>
-      </div>
     </div>
   </header>
-
-  <!-- ===================================================================== -->
-  <!-- 1. HERO SECTION                                                       -->
-  <!-- ===================================================================== -->
+  <main id="content">
   <section class="hero">
     <div class="sky" aria-hidden="true"><canvas id="flight"></canvas></div>
     <div class="container">
       <p class="label">High school computer science</p>
       <h1>Learn to code.<br />Bring it to life<span>.</span></h1>
-      <p class="description">
-        Students write Python and solve cybersecurity challenges in their browser. Teachers can review
-        each submission and give feedback.
-      </p>
+      <p class="description">Students build Python projects and work through cybersecurity labs in their browser. Teachers assign work and review progress in SudoStudy.</p>
       <div class="actions">
         <a class="btn btn-primary" href="demo/">Try the demo <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn secondary" href="#students">Explore labs</a>
+        <a class="btn secondary" href="#students">Explore labs <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="caption">
@@ -74,492 +52,90 @@
       <button hidden id="pauseSky" type="button" aria-label="Pause animation">Ⅱ</button>
     </div>
   </section>
-
-  <section class="product-preview" aria-label="Classroom preview">
-    <div class="container">
-      <!-- Product Screenshot Frame (Interactive View Switcher + Real App Structure) -->
-      <div class="app-frame">
-        <div class="app-frame-bar">
-
-          <div class="preview-tabs" role="tablist" aria-label="Product view previews">
-            <button type="button" class="preview-tab active" data-panel="dashboard">Teacher Dashboard</button>
-            <button type="button" class="preview-tab" data-panel="gradebook">Gradebook <span class="tab-extra">&amp; CSV Export</span></button>
-            <button type="button" class="preview-tab" data-panel="codestudio">Code Studio</button>
-          </div>
-
-          <span class="frame-badge mono">sudostudy.org</span>
-        </div>
-
-        <div class="app-frame-body">
-          <!-- Tab 1: Teacher Dashboard -->
-          <div id="preview-dashboard" class="preview-panel active">
-            <div class="mock-shell">
-              <aside class="mock-sidebar">
-                <div>
-                  <div class="mock-sidebar-brand">
-                    <img class="mock-logo" src="assets/logo-transparent.png" alt="SudoStudy" />
-                    <span class="role-pill">Teacher</span>
-                  </div>
-                  <div class="mock-nav-item active">Dashboard</div>
-                  <div class="mock-nav-item">Classes</div>
-                  <div class="mock-nav-item">Library</div>
-                  <div class="mock-nav-item">Grading <span class="mock-badge-count">4</span></div>
-                  <div class="mock-nav-item">Gradebook</div>
-                  <div class="mock-nav-item">Live Quiz</div>
-                </div>
-                <div>
-                  <div class="u2 mock-nav-item">Code Studio</div>
-                  <div class="u2 mock-nav-item">Study portal</div>
-                </div>
-              </aside>
-
-              <div class="mock-main">
-                <div class="mock-header-row">
-                  <div>
-                    <div class="mock-title">Good evening, Ms. Rivera</div>
-                    <div class="mock-sub">Intro to Computer Science · Period 3</div>
-                  </div>
-                  <span class="u3 btn btn-primary btn-sm">+ Assign work</span>
-                </div>
-
-                <div class="mock-stat-row">
-                  <div class="mock-stat">
-                    <div class="mock-stat-label">Students</div>
-                    <div class="mock-stat-val">4</div>
-                  </div>
-                  <div class="mock-stat">
-                    <div class="mock-stat-label">Due this week</div>
-                    <div class="mock-stat-val">2</div>
-                  </div>
-                  <div class="mock-stat">
-                    <div class="mock-stat-label">Submitted on time</div>
-                    <div class="mock-stat-val">100%</div>
-                  </div>
-                  <div class="mock-stat">
-                    <div class="mock-stat-label">In progress</div>
-                    <div class="mock-stat-val">1</div>
-                  </div>
-                </div>
-
-                <div class="u4">
-                  <div class="mock-checklist-item">
-                    <div><span class="step-circle">1</span><strong>Create your first class</strong> — Get a join code right away</div>
-                    <span class="mock-chip">New class</span>
-                  </div>
-                  <div class="mock-checklist-item">
-                    <div><span class="step-circle">2</span><strong>Show students the join code</strong> — Put the code on the projector</div>
-                    <span class="mock-chip">Open class</span>
-                  </div>
-                  <div class="mock-checklist-item">
-                    <div><span class="step-circle">3</span><strong>Try a lab as a student</strong> — See what students see before assigning</div>
-                    <span class="mock-chip">Open a lab</span>
-                  </div>
-                  <div class="mock-checklist-item">
-                    <div><span class="step-circle">4</span><strong>Assign a lab</strong> — Pick a lab, due date, and practice or graded</div>
-                    <span class="mock-chip">Assign</span>
-                  </div>
-                  <div class="mock-checklist-item">
-                    <div><span class="step-circle">5</span><strong>Export grades</strong> — Download progress grid as CSV</div>
-                    <span class="mock-chip">Open progress</span>
-                  </div>
-                </div>
-
-                <div class="mock-subgrid">
-                  <div class="mock-subcard">
-                    <div class="mock-subcard-title">
-                      <span>Needs your attention</span>
-                      <span class="u5">Open gradebook</span>
-                    </div>
-                    <div class="u6">1 student hasn't started Mission: Harden the crew passwords</div>
-                  </div>
-                  <div class="mock-subcard">
-                    <div class="mock-subcard-title">
-                      <span>Due this week</span>
-                      <span class="u5">3 of 4 submitted</span>
-                    </div>
-                    <div class="u6">Mission: Harden the crew passwords</div>
-                    <div class="progress-track"><div class="u7 progress-fill-green"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 2: Gradebook -->
-          <div id="preview-gradebook" class="preview-panel">
-            <div class="mock-main">
-              <div class="mock-header-row">
-                <div>
-                  <div class="mock-title">Gradebook</div>
-                  <div class="mock-sub">Intro to Computer Science · Period 3 — Every student's result on every lab.</div>
-                </div>
-                <span class="mock-chip">Export CSV</span>
-              </div>
-
-              <div class="table-scroll"><table class="mock-table">
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Mission: Harden the crew passwords</th>
-                    <th>Lab: Fix file permissions</th>
-                    <th>Average</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Alex</td>
-                    <td><span class="pill-muted">Not started</span></td>
-                    <td><span class="pill-muted">Not started</span></td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <td>Jordan</td>
-                    <td><span class="pill-green">100%</span></td>
-                    <td><span class="pill-green">100%</span></td>
-                    <td>100%</td>
-                  </tr>
-                  <tr>
-                    <td>Priya</td>
-                    <td><span class="pill-green">100%</span></td>
-                    <td><span class="pill-amber">In progress · 5/9</span></td>
-                    <td>100%</td>
-                  </tr>
-                  <tr>
-                    <td>Sam</td>
-                    <td><span class="pill-amber">60%</span></td>
-                    <td><span class="pill-muted">Not started</span></td>
-                    <td>60%</td>
-                  </tr>
-                  <tr class="u8">
-                    <td>Class average</td>
-                    <td>87%</td>
-                    <td>100%</td>
-                    <td>87%</td>
-                  </tr>
-                </tbody>
-              </table></div>
-            </div>
-          </div>
-
-          <!-- Tab 3: Code Studio -->
-          <div id="preview-codestudio" class="preview-panel">
-            <div class="mock-main">
-              <div class="mock-header-row">
-                <div>
-                  <div class="mock-title">Code Studio</div>
-                  <div class="mock-sub">Write, run and debug Python, JavaScript or a web page. Missions check the code for you.</div>
-                </div>
-                <span class="pill-green">Checks passed · 3/3</span>
-              </div>
-
-              <div class="studio-split">
-                <div class="studio-pane mono">
-                  <div class="studio-pane-label">
-                    <span>Mission · Harden the crew passwords</span>
-                    <span>Run · Debug · Check</span>
-                  </div>
-                  <div class="u9"># Enforce minimum length &amp; symbol check</div>
-                  <div>def validate_password(pw):</div>
-                  <div class="u10">has_symbol = any(c in "!@#$%" for c in pw)</div>
-                  <div class="u10">return len(pw) &gt;= 12 and has_symbol</div>
-                </div>
-
-                <div class="studio-pane mono">
-                  <div class="studio-pane-label">
-                    <span>Mission checks</span>
-                    <span class="u11">Verified</span>
-                  </div>
-                  <div class="u12">&gt;&gt;&gt; validate_password("hunter2")<br>False</div>
-                  <div class="u11">Passed: rejects short passwords</div>
-<div class="u11">Passed: requires a symbol</div>
-                  <div class="u11">Passed: accepts strong passwords</div>
-                  <div class="u13">+XP · badge progress · saved to the gradebook</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="screenshot-caption-bar">
-          <span>Sample class and student names, for illustration</span>
-        </div>
+    <section class="container split" id="students">
+      <div>
+        <p class="kicker">Student demo</p>
+        <h2>Try your first Python lab.</h2>
+        <p>How much battery does your phone have left? Change the amount used to see how subtraction works, then write the program yourself in the lab.</p>
+        <a class="link" href="demo/#python/variables">Open the Python lab</a>
+        <p class="note">No account or installation needed for the demo.</p>
       </div>
+      <div class="example">
+        <div class="file"><span>● &nbsp; battery.py</span> Python example</div>
+        <pre><code>battery = <b>80</b>
+used = <b id="amount">35</b>
+left = battery - used
+<em>print</em>(<i>"Battery left:"</i>, left)</code></pre>
+        <div class="controls" hidden>
+          <label for="used">Battery used (%)</label>
+          <input type="range" id="used" min="0" max="80" value="35">
+        </div>
+        <output for="used">Battery left: 45</output>
+      </div>
+    </section>
+    <div class="container more">
+      <a href="demo/#bits"><span class="symbol" aria-hidden="true">01</span><div><h3>Binary numbers</h3>Flip switches to see how computers store numbers.</div></a>
+      <a href="demo/#terminal"><span class="symbol" aria-hidden="true">&gt;_</span><div><h3>Cybersecurity lab</h3>Fix who can read a file in a simulated Linux terminal.</div></a>
     </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 2. WHAT STUDENTS DO                                                   -->
-  <!-- ===================================================================== -->
-  <section id="students">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">For students</span>
-        <h2>What students do</h2>
-        <p class="lead">
-          Every lesson pairs clear explanations with hands-on practice right inside the browser.
-        </p>
-      </div>
-
-      <div class="cards-grid-4">
-        <article class="card glow">
-          <div>
-            
-            <h3>Code Studio</h3>
-            <p>
-              Write, run and debug real code right in the browser. Students see what their code does line by line and learn to fix their own bugs.
-            </p>
-          </div>
-          
-        </article>
-
-        <article class="card glow">
-          <div>
-            
-            <h3>SudoLabs</h3>
-            <p>
-              Hands-on computer science labs in a safe sandbox. Students work in a real terminal and learn how computers, operating systems and networks actually work.
-            </p>
-          </div>
-          
-        </article>
-
-        <article class="card glow">
-          <div>
-            
-            <h3>Practice and flashcards</h3>
-            <p>
-              Flashcards and practice questions that explain every answer, plus guided prep for industry certifications.
-            </p>
-          </div>
-          
-        </article>
-
-        <article class="card glow">
-          <div>
-            
-            <h3>Code Missions</h3>
-            <p>
-              Gamified coding challenges that check work instantly. Students earn XP, level up and collect badges as they go.
-            </p>
-          </div>
-          
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 3. BUILT FOR TEACHERS                                                 -->
-  <!-- ===================================================================== -->
-  <section id="teachers">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Classroom management</span>
-        <h2>Built for teachers</h2>
-        <p class="lead">
-          Run your class from one calm dashboard without spending evenings grading files.
-        </p>
-      </div>
-
-      <div class="teachers-layout">
-        <!-- Left: 4 Core Classroom Tools -->
-        <div class="teacher-list">
-          <div class="teacher-item">
-            <h3>Classes and join codes</h3>
-            <p>
-              Create a class and put its join code on the projector. Students type the code to join your roster.
-            </p>
-          </div>
-
-          <div class="teacher-item">
-            <h3>Assignments</h3>
-            <p>
-              Assign a mission, lab or study set to a class with a due date, as practice or for a grade.
-            </p>
-          </div>
-
-          <div class="teacher-item">
-            <h3>Grading with integrity flags</h3>
-            <p>
-              Checks score the work as students go. Your grading queue shows what's ready, and flags code that's nearly identical to a classmate's so you can take a look.
-            </p>
-          </div>
-
-          <div class="teacher-item">
-            <h3>Gradebook and CSV export</h3>
-            <p>
-              View every student's score across every assignment in one clean grid, and export a CSV file ready for your school's gradebook.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Dedicated Live Quiz Feature Card -->
-        <div class="live-quiz-card">
-          <span class="eyebrow">Classroom review game</span>
-          <h3>Live Quiz for the whole class</h3>
-          <p>
-            Host a fast-paced quiz game on the projector. Students join with a PIN, race the clock for points, and the class goes over the answer together after every question.
-          </p>
-
-          <div class="quiz-mini-cards">
-            <div class="quiz-topic-box">
-              <span class="quiz-topic-tag">Programming</span>
-              <div class="quiz-topic-title">Python basics</div>
-              <div class="quiz-topic-meta">Ready-made set</div>
-              <span class="quiz-host-pill">Host this quiz</span>
-            </div>
-
-            <div class="quiz-topic-box">
-              <span class="quiz-topic-tag">Networks</span>
-              <div class="quiz-topic-title">How the internet works</div>
-              <div class="quiz-topic-meta">Ready-made set</div>
-              <span class="quiz-host-pill">Host this quiz</span>
-            </div>
-
-            <div class="quiz-topic-box">
-              <span class="quiz-topic-tag">Security</span>
-              <div class="quiz-topic-title">Cyber safety</div>
-              <div class="quiz-topic-meta">Ready-made set</div>
-              <span class="quiz-host-pill">Host this quiz</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 4. HOW IT WORKS IN 3 STEPS                                            -->
-  <!-- ===================================================================== -->
-  <section id="how-it-works">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Simple setup</span>
-        <h2>How it works</h2>
-        <p class="lead">
-          From a new class to graded work in one class period.
-        </p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="steps-rail" aria-hidden="true"></div>
-        <div class="step-card glow">
-          <span class="step-num mono">01</span>
-          <h3>Create your class</h3>
-          <p>
-            Name the class and you get a join code right away. No roster spreadsheet needed to start.
-          </p>
-        </div>
-
-        <div class="step-card glow">
-          <span class="step-num mono">02</span>
-          <h3>Share the code and assign a lab</h3>
-          <p>
-            Project the code so students can join from any Chromebook or laptop and launch their first coding or cybersecurity lab.
-          </p>
-        </div>
-
-        <div class="step-card glow">
-          <span class="step-num mono">03</span>
-          <h3>Review progress and export grades</h3>
-          <p>
-            See who's finished and who's stuck, run a Live Quiz to review, and export the gradebook as a CSV.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. WHY SUDOSTUDY                                                      -->
-  <!-- ===================================================================== -->
-  <section id="why">
-    <div class="container">
-      <div class="why-layout">
+    <section class="band" id="teachers">
+      <div class="container split" id="how-it-works">
         <div>
-          <span class="eyebrow">Our mission</span>
-          <h2>Why SudoStudy</h2>
-          <p class="lead">
-            Every student deserves a chance to see what they can build.
-          </p>
-          <p class="u14">
-            Computer science, cybersecurity and AI are changing how we live and work. We built SudoStudy to give high school students an early start through hands-on coding and cybersecurity labs. We want them to discover what they enjoy and build the confidence to keep learning as technology changes.
-          </p>
-
-          <div class="u15 career-box">
-            <div class="career-box-label">Included career pathways</div>
-            <div class="career-pills">
-              <span class="career-pill">SOC Analyst</span>
-              <span class="career-pill">Security Analyst</span>
-              <span class="career-pill">Cloud Security Engineer</span>
-              <span class="career-pill">Junior Penetration Tester</span>
-            </div>
-            <p>
-              Each career path lines up the labs, challenges and study steps in order, so students can see what the job actually involves.
-            </p>
-          </div>
+          <p class="kicker">For teachers · Classroom pilot</p>
+          <h2>See where students need help.</h2>
+          <p>Start with short lessons and guided coding missions. Then let students put those skills together in a project, like building a space station control panel in Python.</p>
+          <a class="link" href="demo/#teachers">View a sample class</a>
         </div>
-
-        <div class="why-side">
-          <div class="u16 why-pillars">
-            <div class="pillar">
-                            <div>
-                <h3>Nothing to install</h3>
-                <p>Python runs inside the browser itself. No compilers, virtual machines or install tickets for IT.</p>
-              </div>
-            </div>
-
-            <div class="pillar">
-                            <div>
-                <h3>CS and security in one place</h3>
-                <p>Students go from Python and web pages straight into Linux permissions, log analysis and SOC alerts.</p>
-              </div>
-            </div>
-
-            <div class="pillar">
-                            <div>
-                <h3>Gamified, not just graded</h3>
-                <p>XP, levels, badges, boss missions and a live class quiz keep students coming back to practice.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ol>
+          <li><h3>Set up your class</h3>Share a join code and assign a lab or a full unit with a due date.</li>
+          <li><h3>Follow each attempt</h3>Students run code and get feedback from automatic checks. See who is stuck and who is ready to move on.</li>
+          <li><h3>Review the work</h3>Read submissions, grade projects with a rubric and export grades as a spreadsheet file (CSV).</li>
+        </ol>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6. CLOSING CALL TO ACTION & SIMPLE FOOTER                             -->
-  <!-- ===================================================================== -->
-  <section id="join" class="closing-section">
-    <div class="container">
-      <div class="closing-box">
-        <h2>Bring SudoStudy to your school.</h2>
-        <p>
-          SudoStudy is available to schools in early 2027. Join the waitlist and we'll reach out.
-        </p>
+    </section>
+    <section class="container split" id="why">
+      <div>
+        <p class="kicker">For schools</p>
+        <h2>Plan a classroom pilot.</h2>
+        <p>We’re planning a spring 2027 pilot with Illinois high schools. Try the demo now on a Chromebook. Before students join the pilot, the district must review privacy protections and sign a student data agreement.</p>
+        <div id="contact">Questions about your school?<br><a href="mailto:team@sudostudy.org">team@sudostudy.org</a></div>
+      </div>
+      <div class="resources">
+        <a href="for-schools/">School overview</a>
+        <a href="for-schools/#buying">Pricing and purchasing</a>
+        <a href="for-schools/#privacy">Student privacy</a>
+        <a href="for-schools/#security">Security</a>
+        <a href="for-schools/#accessibility">Accessibility</a>
+      </div>
+    </section>
+    <section id="join" class="band">
+      <div class="container">
+        <h2>Join the school waitlist</h2>
+        <p>Teachers and school staff can sign up for pilot updates.</p>
         <form class="wl" data-waitlist novalidate>
           <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
-          <button class="btn btn-primary" type="submit">Join the waitlist</button>
+          <label for="email">Work email</label>
+          <div class="fields">
+            <input id="email" type="email" name="email" placeholder="you@school.org" aria-describedby="notice status" autocomplete="email" required>
+            <button class="btn" type="submit">Join the waitlist</button>
+          </div>
         </form>
-        <p class="wl-msg" role="status" aria-live="polite"></p>
-        <noscript><p class="wl-msg">The form needs JavaScript turned on.</p></noscript>
-
+        <p class="note" id="notice">We collect your email through Google Forms for pilot updates. Please leave out student information.</p>
+        <p class="wl-msg" role="status" id="status"></p>
+        <noscript>Enable JavaScript to sign up or email team@sudostudy.org.</noscript>
       </div>
-    </div>
-  </section>
-
+    </section>
+  </main>
   <footer>
     <div class="container footer-inner">
       <div>
-        <a href="#" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
+        <a href="#top" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
         
       </div>
 
       <div class="footer-links">
         <a href="#students">For students</a>
         <a href="#teachers">For teachers</a>
+        <a href="demo/">Demo</a>
         <a href="#join">Waitlist</a>
         <a href="for-schools/">Buying, privacy and security</a>
         <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
@@ -576,8 +152,7 @@
 
   <script src="assets/waitlist-config.js"></script>
   <script src="assets/landing.js?v=2"></script>
-  <script src="assets/home.js?v=2"></script>
-  <script src="assets/home-fx.js?v=1" defer></script>
+  <script src="assets/home.js?v=3"></script>
   <script src="assets/flight.js" defer></script>
 </body>
 </html>
