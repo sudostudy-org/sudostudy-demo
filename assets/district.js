@@ -1,40 +1,34 @@
-// Keep all navigation visible if scripts are unavailable.
-const menu = document.querySelector('#menu');
-const nav = document.querySelector('#navigation');
-const narrow = matchMedia('(max-width: 900px)');
-function setMenu(open) {
-  menu.hidden = !narrow.matches;
-  nav.hidden = narrow.matches && !open;
-  menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? 'Close' : 'Menu';
+// The site has no server, so the request is written into an email the visitor sends.
+const form = document.getElementById('estimate');
+const status = form.querySelector('[role=status]');
+function request() {
+  const data = new FormData(form);
+  const value = name => data.get(name).trim();
+  return [
+    'School or district: ' + value('school'),
+    'Work email: ' + value('email'),
+    'Total students across all CS classes: ' + value('students'),
+    'Total teachers: ' + value('teachers'),
+  ].join('\n');
 }
-setMenu(false);
-menu.onclick = () => setMenu(nav.hidden);
-narrow.addEventListener('change', () => setMenu(false));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && narrow.matches && !nav.hidden) {
-    setMenu(false);
-    menu.focus();
+form.addEventListener('input', () => { status.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  location.href = 'mailto:team@sudostudy.org?subject=' + encodeURIComponent('School pricing estimate') +
+    '&body=' + encodeURIComponent(request());
+  status.textContent = 'Not sent yet: press send in your email app. If nothing opened, copy the request and email it to team@sudostudy.org.';
+});
+form.querySelector('.copy').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  try {
+    await navigator.clipboard.writeText(request());
+    status.textContent = 'Copied. Paste it into an email to team@sudostudy.org.';
+  } catch {
+    status.textContent = 'Couldn’t copy. Use the email link below instead.';
   }
 });
-function dismiss(event) {
-  if (!menu.contains(event.target) && !nav.contains(event.target)) setMenu(false);
-}
-document.addEventListener('focusin', dismiss);
-document.addEventListener('click', dismiss);
-nav.addEventListener('click', () => setMenu(false));
+form.hidden = false;
 
-const fields = ['students','teachers'].map(id => document.getElementById(id));
-const output = document.querySelector('output');
-function estimate() {
-  const [students,teachers] = fields.map(field => field.valueAsNumber);
-  const total = students * 50 + teachers * 75;
-  output.value = [students,teachers,total].every(n => Number.isSafeInteger(n) && n >= 0)
-    ? '$' + total.toLocaleString('en-US') : 'Use whole numbers ≥ 0';
-}
-fields.forEach(field => field.addEventListener('input',estimate));
-estimate();
-document.getElementById('estimate').hidden = false;
 const links = [...document.querySelectorAll('.toc a')];
 function markSection(){
   const visible = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 125);

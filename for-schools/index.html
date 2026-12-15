@@ -13,37 +13,43 @@
   <link rel="stylesheet" href="../assets/classroom-home.css">
   <link rel="stylesheet" href="../assets/sky.css">
   <link rel="stylesheet" href="../assets/district.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header>
-    <div class="container bar">
-      <a href="../" class="brand" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
-      <a class="btn join" href="../#join">Join the waitlist</a>
+  <header class="site">
+    <div class="mast">
+      <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
+      <a class="mobile-home" href="../">Home</a>
       <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
       <nav id="navigation" aria-label="Primary">
-        <a href="../#students">For students</a>
-        <a href="../#teachers">For teachers</a>
-        <a href="#content" aria-current="page">For schools</a>
+        <a class="home-tab" href="../">Home</a>
+        <a href="../for-students/">For students</a>
+        <a href="../for-teachers/">For teachers</a>
+        <a href="../for-schools/" aria-current="page">For schools</a>
         <a href="#support">Contact</a>
         <a href="../demo/">Demo</a>
-        <a href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
       </nav>
+      <div class="actions-site">
+        <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
+        <a class="wait" href="../#join" aria-label="Join the waitlist"><span class="join-verb">Join&nbsp;</span><span class="article">the&nbsp;</span>waitlist</a>
+      </div>
     </div>
+    
   </header>
   <main id="content">
     <section class="district-intro">
       <div class="container">
         <p class="kicker">For schools and districts</p>
         <h1>Plan your classroom pilot<span>.</span></h1>
-        <p>Explore Python projects and cybersecurity labs for grades 9–12. Review pricing, student privacy and what your district needs before students sign in.</p>
-        <div class="links"><a class="btn" href="../demo/">Try the demo <span aria-hidden="true">→</span></a><a href="#buying">Estimate your cost ↓</a></div>
+        <p>Explore Python projects and cybersecurity labs for grades 9–12. Request a cost estimate and review student privacy and what your district needs before students sign in.</p>
+        <div class="links"><a class="btn" href="#buying">Request pricing ↓</a><a href="../demo/">Try the demo →</a></div>
       </div>
     </section>
     <div class="container guide">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
-        <a href="#status">Pilot overview</a><a href="#buying">Pricing and payment</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Support</a><a href="#documents">Agreements</a>
+        <a href="#status">Pilot overview</a><a href="#buying">Request pricing</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Support</a><a href="#documents">Agreements</a>
       </nav>
       <div class="policy">
         <section id="status">
@@ -54,13 +60,24 @@
           </div>
         </section>
         <section id="buying" class="fs-section">
-          <h2>Pricing and payment</h2>
-          <p>Each semester costs <strong>$50 per student</strong> and <strong>$75 per teacher</strong>.</p>
-          <div id="estimate" hidden>
-            <label>Students<input id="students" type="number" min="0" step="1" value="25"></label>
-            <label>Teachers<input id="teachers" type="number" min="0" step="1" value="1"></label>
-            <div>Semester estimate<output for="students teachers" aria-live="polite"></output></div>
-          </div>
+          <h2>Request a school estimate</h2>
+          <p>About how many students and teachers will use SudoStudy next semester? We’ll email you a pricing estimate for your school or district.</p>
+          <form id="estimate" hidden aria-label="School estimate">
+            <label>School or district<input name="school" autocomplete="organization" required maxlength="140" pattern=".*\S.*"></label>
+            <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+[.].+"></label>
+            <p id="counts">Estimate totals across <strong>all computer science classes</strong>. Count each person once, even if they take or teach multiple classes.</p>
+            <label>Total students<input name="students" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
+            <label>Total teachers<input name="teachers" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
+            <p class="fine">Please leave out student names and personal details. This won’t add you to the waitlist.</p>
+            <div class="submit-row">
+              <button class="btn" type="submit">Email my request →</button>
+              <button class="copy" type="button">Copy request</button>
+              <span>Opens your email app. Press send there.</span>
+            </div>
+            <p role="status"></p>
+          </form>
+          <p class="mail">Prefer to write it yourself? Send your school name and both totals to <a href="mailto:team@sudostudy.org?subject=School%20pricing%20estimate&amp;body=School%20or%20district%3A%20%0AEstimated%20students%20across%20all%20CS%20classes%3A%20%0AEstimated%20teachers%3A%20">team@sudostudy.org</a>.</p>
+          <h3>Payment and enrollment</h3>
           <dl class="fs-terms">
             <div><dt>Who counts</dt><dd>Students enrolled on day 15 of the semester, plus teachers with at least one class. Students added after day 15 are free for the rest of that semester.</dd></div>
             <div><dt>How you pay</dt><dd>We send an invoice, due 30 days from the invoice date. ACH or check by default. Card is accepted for orders under $1,000; orders of $1,000 or more are paid by ACH or check against a purchase order. District purchase orders are accepted.</dd></div>
@@ -136,8 +153,8 @@
         <a href="../" class="brand" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
       </div>
       <div class="footer-links">
-        <a href="../#students">For students</a>
-        <a href="../#teachers">For teachers</a>
+        <a href="../for-students/">For students</a>
+        <a href="../for-teachers/">For teachers</a>
         <a href="../#join">Waitlist</a>
         <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
       </div>
@@ -149,6 +166,7 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/district.js"></script>
+  <script src="../assets/site-nav.js"></script>
+  <script src="../assets/district.js?v=2"></script>
 </body>
 </html>

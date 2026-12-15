@@ -1,7 +1,7 @@
 // Demo shell: a hash router (#home, #python/<id>, #bits, #terminal, #teachers) and the home and teacher views.
 import { h, loadPassed, resetProgress, stagger, enter, grow, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
-import { renderPythonLab } from "./python-view.js?v=3";
+import { renderPythonLab } from "./python-view.js?v=4";
 import { renderBits } from "./bits.js?v=2";
 import { renderTerminal } from "./terminal-view.js";
 

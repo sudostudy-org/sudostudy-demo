@@ -360,3 +360,10 @@ body,.term .btn{font-family:Figtree,system-ui,sans-serif}
   .roster dl{background:var(--bg-code);padding:12px 16px;border-radius:10px;margin-bottom:16px}
   .roster dl div{display:flex;justify-content:space-between;padding:3px 0}
 }
+.lab-picker {width:100%;min-height:44px;margin:8px 0 16px;padding:8px;border:1px solid currentColor;border-radius:8px;color:inherit;background:transparent;font:inherit;font-size:16px}
+.lab-picker option {background:white;color:#101c30}
+.btn.lab-jump {display:none}
+@media(max-width:960px){.btn.lab-jump{display:inline-flex;margin:0 0 14px;min-height:44px}}
+.editor .gutter {font-size:inherit}
+.editor {font-size:14px}
+@media(max-width:720px){.editor,.editor .editor-text{font-size:16px}}

@@ -18,23 +18,29 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="assets/classroom-home.css">
   <link rel="stylesheet" href="assets/sky.css">
+  <link rel="stylesheet" href="assets/site-nav.css">
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
-  <header>
-    <div class="container bar">
-      <a href="#top" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
-      <a class="btn join" href="#join">Join the waitlist</a>
+  <header class="site">
+    <div class="mast">
+      <a class="mark" href="#top" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
+      <a class="mobile-home" href="#top" aria-current="page">Home</a>
       <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
       <nav id="navigation" aria-label="Primary">
-        <a href="#students">For students</a>
-        <a href="#teachers">For teachers</a>
+        <a class="home-tab" href="#top" aria-current="page">Home</a>
+        <a href="for-students/">For students</a>
+        <a href="for-teachers/">For teachers</a>
         <a href="for-schools/">For schools</a>
         <a href="#contact">Contact</a>
         <a href="demo/">Demo</a>
-        <a href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
       </nav>
+      <div class="actions-site">
+        <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
+        <a class="wait" href="#join" aria-label="Join the waitlist"><span class="join-verb">Join&nbsp;</span><span class="article">the&nbsp;</span>waitlist</a>
+      </div>
     </div>
+    
   </header>
   <main id="content">
   <section class="hero">
@@ -59,6 +65,7 @@
         <h2>Try your first Python lab.</h2>
         <p>How much battery does your phone have left? Change the amount used to see how subtraction works, then write the program yourself in the lab.</p>
         <a class="link" href="demo/#python/variables">Open the Python lab</a>
+        <br><a class="link" href="for-students/">Explore the student experience</a>
         <p class="note">No account or installation needed for the demo.</p>
       </div>
       <div class="example">
@@ -85,6 +92,7 @@ left = battery - used
           <h2>See where students need help.</h2>
           <p>Start with short lessons and guided coding missions. Then let students put those skills together in a project, like building a space station control panel in Python.</p>
           <a class="link" href="demo/#teachers">View a sample class</a>
+          <br><a class="link" href="for-teachers/">Explore the teacher tools</a>
         </div>
         <ol>
           <li><h3>Set up your class</h3>Share a join code and assign a lab or a full unit with a due date.</li>
@@ -102,7 +110,7 @@ left = battery - used
       </div>
       <div class="resources">
         <a href="for-schools/">School overview</a>
-        <a href="for-schools/#buying">Pricing and purchasing</a>
+        <a href="for-schools/#buying">Request a school estimate</a>
         <a href="for-schools/#privacy">Student privacy</a>
         <a href="for-schools/#security">Security</a>
         <a href="for-schools/#accessibility">Accessibility</a>
@@ -134,8 +142,8 @@ left = battery - used
       </div>
 
       <div class="footer-links">
-        <a href="#students">For students</a>
-        <a href="#teachers">For teachers</a>
+        <a href="for-students/">For students</a>
+        <a href="for-teachers/">For teachers</a>
         <a href="demo/">Demo</a>
         <a href="#join">Waitlist</a>
         <a href="for-schools/">Buying, privacy and security</a>
@@ -151,9 +159,10 @@ left = battery - used
   </footer>
 
 
+  <script src="assets/site-nav.js"></script>
   <script src="assets/waitlist-config.js"></script>
   <script src="assets/landing.js?v=2"></script>
-  <script src="assets/home.js?v=3"></script>
+  <script src="assets/home.js?v=4"></script>
   <script src="assets/flight.js" defer></script>
 </body>
 </html>
