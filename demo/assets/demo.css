@@ -293,7 +293,7 @@ body,.term .btn{font-family:Figtree,system-ui,sans-serif}
 }
 @media(max-width:620px){
  .main{padding:14px 14px 38px}
- .hero{--art:200px;padding:22px 20px calc(var(--art) - 20px);background:linear-gradient(#111a30 calc(100% - var(--art)),#111a3000 calc(100% - var(--art) + 48px)),url("landscape.png") 88% 100%/auto var(--art) no-repeat,#111a30}
+ .hero{--wide:max(100vw,470px);--art:calc(var(--wide) / 2.1176);--sky:calc(var(--art) * .8);padding:22px 20px calc(var(--art) * .5);background:linear-gradient(#111a30 calc(100% - var(--sky)),#111a3000 calc(100% - var(--art) * .46)),url("landscape.png") 88% calc(100% + var(--art) * .2)/var(--wide) auto no-repeat,#111a30}
  .hero .lead{max-width:none;font-size:1rem}
  .hero .row{margin-top:16px;gap:8px}
  .hero .btn{padding:0 14px}

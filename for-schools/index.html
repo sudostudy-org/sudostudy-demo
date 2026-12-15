@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For schools: buying, privacy and security | SudoStudy</title>
   <meta name="description" content="How schools buy SudoStudy, how we handle student data, and what is in place now versus before the spring 2027 pilot.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SudoStudy">
   <meta property="og:title" content="For schools: buying, privacy and security | SudoStudy">
@@ -18,10 +18,10 @@
   <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/classroom-home.css?v=2">
-  <link rel="stylesheet" href="../assets/sky.css?v=2">
-  <link rel="stylesheet" href="../assets/district.css?v=2">
-  <link rel="stylesheet" href="../assets/site-nav.css?v=2">
+  <link rel="stylesheet" href="../assets/classroom-home.css?v=3">
+  <link rel="stylesheet" href="../assets/sky.css?v=3">
+  <link rel="stylesheet" href="../assets/district.css?v=3">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=3">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -29,6 +29,7 @@
     <div class="mast">
       <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
       <nav id="navigation" aria-label="Primary">
+        <a class="menu-estimate" href="#buying">Get an estimate</a>
         <a class="home-tab" href="../">Home</a>
         <a href="../for-students/">For students</a>
         <a href="../for-teachers/">For teachers</a>
@@ -39,6 +40,7 @@
       <div class="quick">
         <a class="mobile-home" href="../">Home</a>
         <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
+        <a class="estimate" href="#buying">Get an estimate</a>
         <a class="wait" href="../#join" aria-label="Join the waitlist"><span class="join-verb">Join the&nbsp;</span>waitlist</a>
         <button hidden id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
@@ -49,14 +51,14 @@
       <div class="container">
         <p class="kicker">For schools and districts</p>
         <h1>Plan your classroom pilot<span>.</span></h1>
-        <p>Python projects and cybersecurity labs for grades 9–&#8288;12. Request an estimate and see what your district needs before students sign in.</p>
-        <div class="links"><a class="btn" href="#buying">Request an estimate ↓</a><a href="../demo/">Try the demo →</a></div>
+        <p>Python projects and cybersecurity labs for grades 9–&#8288;12. Get an estimate and see what your district needs before students sign in.</p>
+        <div class="links"><a class="btn" href="#buying">Get an estimate ↓</a><a href="../demo/">Try the demo →</a></div>
       </div>
     </section>
     <div class="container guide">
       <nav class="toc" aria-label="On this page"><details open>
         <summary>On this page</summary>
-        <a href="#status">Pilot overview</a><a href="#buying">Request an estimate</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Contact</a><a href="#documents">Agreements</a>
+        <a href="#status">Pilot overview</a><a href="#buying">Get an estimate</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Contact</a><a href="#documents">Agreements</a>
       </details></nav>
       <div class="policy">
         <section id="status">
@@ -67,7 +69,7 @@
           </div>
         </section>
         <section id="buying" class="fs-section">
-          <h2>Request an estimate</h2>
+          <h2>Get an estimate</h2>
           <p>About how many students and teachers will use SudoStudy next semester? We’ll email you a pricing estimate for your school or district.</p>
           <form id="estimate" hidden aria-label="School estimate">
             <label>School or district<input name="school" autocomplete="organization" required maxlength="140" pattern=".*\S.*"></label>
@@ -75,15 +77,12 @@
             <p id="counts">Estimate totals across <strong>all computer science classes</strong>. Count each person once, even if they take or teach multiple classes.</p>
             <label>Total students<input name="students" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
             <label>Total teachers<input name="teachers" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
-            <p class="fine">Please leave out student names and personal details. This won’t add you to the waitlist.</p>
-            <div class="submit-row">
-              <button class="btn" type="submit">Email my request →</button>
-              <button class="copy" type="button">Copy request</button>
-              <span>Opens your email app. Press send there.</span>
-            </div>
+            <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
+            <p class="fine">We receive this by email, sent through Google and Resend. Please leave out student names and personal details. This won’t add you to the waitlist.</p>
+            <div class="submit-row"><button class="btn" type="submit">Send request →</button></div>
             <p role="status"></p>
           </form>
-          <p class="mail">Prefer to write it yourself? Send your school name and both totals to <a href="mailto:team@sudostudy.org?subject=School%20pricing%20estimate&amp;body=School%20or%20district%3A%20%0AEstimated%20students%20across%20all%20CS%20classes%3A%20%0AEstimated%20teachers%3A%20">team@sudostudy.org</a>.</p>
+          <noscript><p class="mail">To get an estimate, email your school name and both totals to <a href="mailto:team@sudostudy.org?subject=School%20pricing%20estimate">team@sudostudy.org</a>.</p></noscript>
           <h3>Payment and enrollment</h3>
           <dl class="fs-terms">
             <div><dt>Who counts</dt><dd>Students enrolled on day 15 of the semester, plus teachers with at least one class. Students added after day 15 are free for the rest of that semester.</dd></div>
@@ -191,7 +190,7 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/site-nav.js?v=2"></script>
-  <script src="../assets/district.js?v=3"></script>
+  <script src="../assets/site-nav.js?v=3"></script>
+  <script src="../assets/district.js?v=4"></script>
 </body>
 </html>

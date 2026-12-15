@@ -17,8 +17,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc
 .site .mark img{display:block;width:141px;height:auto}
 .site a:hover,.site #navigation [aria-current],.site .mobile-home[aria-current]{color:#ffafa4}
 .site #navigation [aria-current]{box-shadow:inset 0 -2px #ff746d}
-.site .signin,.site .wait{padding:0 16px;border:1px solid #47516b;border-radius:10px;font-weight:700}
-.site .signin:hover{background:#1c2942}
+.site .signin,.site .estimate,.site .wait{padding:0 16px;border:1px solid #47516b;border-radius:10px;font-weight:700}
+.site .signin:hover,.site .estimate:hover{background:#1c2942}
+.site .menu-estimate{display:none}
 .site .wait{background:#c52b3c;border-color:transparent;color:white}
 .site .wait:hover{background:#d42b3f;color:white}
 .site .mobile-home{display:none}
@@ -36,8 +37,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc
 .site .sub a:focus-visible{outline-offset:-3px}
 html:has(.sub){scroll-padding-top:calc(var(--mast) + 66px)}
 
-@media(min-width:1100px){.site .mast{width:min(88%,1200px)}}
-@media(max-width:1000px){
+@media(min-width:1201px){.site .mast{width:min(88%,1200px)}}
+@media(min-width:1201px) and (max-width:1360px){
+.site #navigation{gap:15px;font-size:.9375rem}
+.site .quick{gap:8px}
+.site .signin,.site .estimate,.site .wait{padding:0 12px;font-size:.9375rem}
+}
+@media(max-width:1200px){
 :root{--mast:60px}
 .site .mast{width:88%}
 .site .quick{gap:6px;margin-right:-10px}
@@ -52,19 +58,25 @@ html:has(.sub){scroll-padding-top:calc(var(--mast) + 66px)}
 /* With scripts the menu opens over the page, so nothing underneath moves. */
 .site #navigation.drop{position:absolute;z-index:1;top:var(--mast);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 6% 14px;background:#0b101e;border-block:1px solid #293249;box-shadow:0 24px 40px #04071299;max-height:calc(100vh - var(--mast));max-height:calc(100dvh - var(--mast));overflow:auto;overscroll-behavior:contain}
 .site #navigation.drop a{justify-content:start;min-height:48px}
-.site #navigation.drop a+a+a{border-top:1px solid #1d2740}
+.site #navigation.drop a+a+a+a{border-top:1px solid #1d2740}
 .site #navigation.drop [aria-current]{box-shadow:none}
 .site .drop [aria-current]::after{content:"";width:7px;height:7px;margin-left:10px;border-radius:50%;background:#ff746d}
 .site .sub .nav{width:100%;gap:0;justify-content:space-evenly;padding-inline:4px}
 .site .sub .nav a{min-width:0;padding-inline:clamp(3px,1.6vw,14px);font-size:.875rem}
 }
 /* Short or narrow screens: in the demo only the tabs stay put, so the labs get the room. */
-@media(max-width:1000px),(max-height:700px){
+@media(max-width:1200px),(max-height:700px){
 .site:has(.sub){top:calc(-1 * var(--mast))}
 .site:has(.mast :focus-visible){top:0}
 html:has(.sub){scroll-padding-top:64px}
 }
 @media(max-height:480px){:root{--mast:52px}}
+/* No room beside Sign in and Waitlist, so it leads the menu instead. */
+@media(max-width:700px){
+.site .quick .estimate{display:none}
+.site #navigation .menu-estimate{display:inline-flex}
+.site #navigation.drop .menu-estimate{justify-content:center;margin:8px 0;border:1px solid #8491ae;border-radius:10px;font-weight:700}
+}
 @media(max-width:540px){
 .site .mast{gap:6px}
 .site .mark img{width:clamp(80px,27vw,118px)}

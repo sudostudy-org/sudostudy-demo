@@ -23,7 +23,7 @@ h1 span{color:var(--dot)}
 .timeline{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
 .timeline h3{font-size:1.12rem;color:#ffbdab;margin-bottom:6px}
 .timeline div:first-child h3{color:#82ddc1}
-#estimate{margin:22px 0 12px;background:#151e31;border:1px solid #303d55;border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:1rem}
+#estimate{margin:22px 0 32px;background:#151e31;border:1px solid #303d55;border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:1rem}
 #estimate label{min-width:0}
 #estimate input{display:block;margin-top:5px;background:#0b101e;border:1px solid #8491ae;color:white;width:100%;padding:9px 12px;border-radius:10px}
 .fs-terms,dd,.fs-list{margin:0;padding:0}
@@ -51,9 +51,9 @@ th,td{padding:12px 8px}
 .toc a{border:0;border-top:1px solid #263047;padding:8px 16px}
 .toc a[aria-current]{border-radius:0;box-shadow:inset 3px 0 #ff776d}
 }
-/* Phones: words on solid night, then the whole sunset underneath. Only empty sky meets the text. */
+/* Phones: the sky starts behind the text and the sun sits right under the buttons. The dark treetops are cropped. */
 @media(max-width:620px){
-.district-intro{--art:190px;background:linear-gradient(#0b101e calc(100% - var(--art)),#0b101e00 calc(100% - var(--art) + 52px)),url('station.png') 88% 100%/auto var(--art) no-repeat,url('sunset.png') 88% 100%/auto var(--art) no-repeat,#0b101e;padding:28px 0 calc(var(--art) - 22px)}
+.district-intro{--wide:max(100vw,480px);--art:calc(var(--wide) / 2.1176);--sky:calc(var(--art) * .8);background:linear-gradient(#0b101e calc(100% - var(--sky)),#0b101e00 calc(100% - var(--art) * .46)),url('station.png') 88% calc(100% + var(--art) * .2)/var(--wide) auto no-repeat,url('sunset.png') 88% calc(100% + var(--art) * .2)/var(--wide) auto no-repeat,#0b101e;padding:28px 0 calc(var(--art) * .5)}
 .district-intro h1+p{max-width:none;margin:14px 0 18px}
 .links{gap:4px 14px}
 .links .btn{padding-inline:14px}
@@ -67,11 +67,11 @@ th,td{padding:12px 8px}
 #estimate p,#estimate .submit-row{grid-column:1/-1}
 #estimate label{font-weight:650;color:white}
 #estimate input{font-weight:450;min-height:46px;font-size:1rem}
-#estimate .fine,.submit-row span,.mail{font-size:.95rem;color:#c4d0e6}
+#estimate .fine,.mail{font-size:.95rem;color:#c4d0e6}
 #estimate .submit-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #estimate [role=status]:empty{display:none}
 #estimate [role=status]{color:#98efda}
 #estimate [role=status].error{color:#ffb8aa}
 .mail{margin:16px 0 32px}
-@media(max-width:620px){#estimate label:has([type=email],[autocomplete=organization]){grid-column:1/-1}#estimate .submit-row .btn,#estimate .copy{flex:1 0 auto}}
-#estimate .copy{min-height:48px;padding:0 16px;border:1px solid #47516b;border-radius:10px;background:#1c2942;color:#fff;font-weight:700}
+@media(max-width:620px){#estimate label:has([type=email],[autocomplete=organization]){grid-column:1/-1}#estimate .submit-row .btn{flex:1 0 auto}}
+

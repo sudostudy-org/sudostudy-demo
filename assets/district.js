@@ -1,30 +1,39 @@
-// The site has no server, so the request is written into an email the visitor sends.
+// The form goes to a Google Apps Script (backend/estimate.gs), which emails it to team@sudostudy.org through Resend.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3qIYtHwC5agVX5chF0x1aXM-vse8usj3WNku9nOceS5vVN7BTMuaR67rk8-9fDs7B-Q/exec';
 const form = document.getElementById('estimate');
 const status = form.querySelector('[role=status]');
-function request() {
-  const data = new FormData(form);
-  const value = name => data.get(name).trim();
-  return [
-    'School or district: ' + value('school'),
-    'Work email: ' + value('email'),
-    'Total students across all CS classes: ' + value('students'),
-    'Total teachers: ' + value('teachers'),
-  ].join('\n');
+const send = form.querySelector('[type=submit]');
+let id = crypto.randomUUID(); // the same request sent twice keeps its id, so the team gets one email
+
+function say(text, failed) {
+  status.textContent = text;
+  status.classList.toggle('error', Boolean(failed));
 }
-form.addEventListener('input', () => { status.textContent = ''; });
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  location.href = 'mailto:team@sudostudy.org?subject=' + encodeURIComponent('School pricing estimate') +
-    '&body=' + encodeURIComponent(request());
-  status.textContent = 'Not sent yet: press send in your email app. If nothing opened, copy the request and email it to team@sudostudy.org.';
+form.addEventListener('input', () => {
+  say('');
+  id = crypto.randomUUID();
 });
-form.querySelector('.copy').addEventListener('click', async () => {
-  if (!form.reportValidity()) return;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (send.disabled) return;
+  const request = new URLSearchParams(new FormData(form));
+  request.set('id', id);
+  send.disabled = true;
+  say('Sending…');
+  let result = {};
   try {
-    await navigator.clipboard.writeText(request());
-    status.textContent = 'Copied. Paste it into an email to team@sudostudy.org.';
-  } catch {
-    status.textContent = 'Couldn’t copy. Use the email link below instead.';
+    const reply = await fetch(ENDPOINT, { method: 'POST', body: request, credentials: 'omit', signal: AbortSignal.timeout(30000) });
+    result = await reply.json();
+  } catch { /* handled as not sent */ }
+  send.disabled = false;
+  if (result.ok) {
+    form.reset();
+    id = crypto.randomUUID();
+    say('Request sent. We’ll email your estimate to ' + request.get('email').trim() + '.');
+  } else if (result.reason === 'invalid') {
+    say('Please check your email address and both totals, then try again.', true);
+  } else {
+    say('We couldn’t confirm your request was sent. Please try again, or email your school name and totals to team@sudostudy.org.', true);
   }
 });
 form.hidden = false;
