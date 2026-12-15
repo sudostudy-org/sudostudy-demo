@@ -108,7 +108,7 @@ export function renderBits() {
       h("h1", {}, "Binary numbers"),
       h("p", { class: "lead" }, "Computers store every number as bits: switches that are 0 or 1."),
       h("p", {}, "Each bit has a place value, and each place is double the one to its right: 1, 2, 4, 8 and so on up to 128. To read a binary number, add up the places whose bit is 1. 00000101 is 4 + 1 = 5."),
-      h("p", {}, "Click the bits to make each target number. Start with the biggest place that still fits, then fill in the rest."),
+      h("p", {}, "Flip the bits to make each target number. Start with the biggest place that still fits, then fill in the rest."),
       h("div", { class: "bits-board" },
         h("div", { class: "bits-row" }, buttons),
         h("div", { class: "bits-read" }, h("span", { class: "label" }, "Total"), total),

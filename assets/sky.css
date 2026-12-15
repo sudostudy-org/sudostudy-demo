@@ -59,8 +59,7 @@
 .hero .caption,
 .hero .label {
   font:
-    600 0.78rem/1.5 Consolas,
-    monospace;
+    600 0.875rem/1.5 var(--code);
   letter-spacing: 0.08em;
   color: #ffb4a6;
   text-transform: uppercase;
@@ -85,18 +84,13 @@
   letter-spacing: -.035em;
 }
 .hero h1 span {
-  color: #ff424b;
+  color: var(--dot);
 }
 .hero .description {
   font-size: clamp(1.125rem, 1.45vw, 1.38rem);
   max-width: 485px;
   width: 48%;
   color: #eef0fa;
-}
-.hero .btn {
-  min-height: 54px;
-  padding: 12px 24px;
-  font-size: 1.06rem;
 }
 .hero .secondary {
   background: #111729b3;
@@ -109,15 +103,14 @@
   position: absolute;
   bottom: 26px;
   right: 6%;
-  font-size: 0.7rem;
   color: #d6deee;
   display: flex;
   gap: 14px;
   align-items: center;
 }
 #pauseSky {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #101729;
   border: 1px solid #ffffff52;
@@ -126,9 +119,6 @@
   .sky,
   .sky:after {
     background-position: 60% 56%;
-  }
-  .hero h1 {
-    font-size: 6.9vw;
   }
   .hero .description {
     width: 52%;
@@ -162,19 +152,12 @@
     font-size: 1.06rem;
   }
   .hero .label {
-    font-size: 0.67rem;
+    letter-spacing: 0.04em;
   }
   .hero .caption {
     bottom: 10px;
-    font-size: 0.62rem;
   }
   .hero .actions {
     gap: 10px;
-  }
-  .hero .btn {
-    font-size: 0.875rem;
-    min-height: 46px;
-    padding: 0 12px;
-    gap: 5px;
   }
 }

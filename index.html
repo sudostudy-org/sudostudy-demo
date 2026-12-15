@@ -11,36 +11,37 @@
   <meta property="og:title" content="SudoStudy | High school computer science labs">
   <meta property="og:description" content="Try Python, binary and cybersecurity labs in your browser. Explore teacher tools and the planned spring 2027 classroom pilot.">
   <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
+  <meta property="og:image:alt" content="SudoStudy logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/classroom-home.css">
-  <link rel="stylesheet" href="assets/sky.css">
-  <link rel="stylesheet" href="assets/site-nav.css">
+  <link rel="stylesheet" href="assets/classroom-home.css?v=2">
+  <link rel="stylesheet" href="assets/sky.css?v=2">
+  <link rel="stylesheet" href="assets/site-nav.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
   <header class="site">
     <div class="mast">
       <a class="mark" href="#top" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
-      <a class="mobile-home" href="#top" aria-current="page">Home</a>
-      <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
       <nav id="navigation" aria-label="Primary">
         <a class="home-tab" href="#top" aria-current="page">Home</a>
         <a href="for-students/">For students</a>
         <a href="for-teachers/">For teachers</a>
         <a href="for-schools/">For schools</a>
-        <a href="#contact">Contact</a>
         <a href="demo/">Demo</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="actions-site">
+      <div class="quick">
+        <a class="mobile-home" href="#top" aria-current="page">Home</a>
         <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
-        <a class="wait" href="#join" aria-label="Join the waitlist"><span class="join-verb">Join&nbsp;</span><span class="article">the&nbsp;</span>waitlist</a>
+        <a class="wait" href="#join" aria-label="Join the waitlist"><span class="join-verb">Join the&nbsp;</span>waitlist</a>
+        <button hidden id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
-    
   </header>
   <main id="content">
   <section class="hero">
@@ -64,7 +65,7 @@
         <p class="kicker">Student demo</p>
         <h2>Try your first Python lab.</h2>
         <p>How much battery does your phone have left? Change the amount used to see how subtraction works, then write the program yourself in the lab.</p>
-        <a class="link" href="demo/#python/variables">Open the Python lab</a>
+        <a class="link" href="demo/#python/variables">Start the Python lab</a>
         <br><a class="link" href="for-students/">Explore the student experience</a>
         <p class="note">No account or installation needed for the demo.</p>
       </div>
@@ -106,11 +107,11 @@ left = battery - used
         <p class="kicker">For schools</p>
         <h2>Plan a classroom pilot.</h2>
         <p>We’re planning a spring 2027 pilot with Illinois high schools. Try the demo now on a Chromebook. Before students join the pilot, the district must review privacy protections and sign a student data agreement.</p>
-        <div id="contact">Questions about your school?<br><a href="mailto:team@sudostudy.org">team@sudostudy.org</a></div>
+        <div id="contact"><h3>Questions about your school?</h3><a href="mailto:team@sudostudy.org">team@sudostudy.org</a></div>
       </div>
       <div class="resources">
         <a href="for-schools/">School overview</a>
-        <a href="for-schools/#buying">Request a school estimate</a>
+        <a href="for-schools/#buying">Request an estimate</a>
         <a href="for-schools/#privacy">Student privacy</a>
         <a href="for-schools/#security">Security</a>
         <a href="for-schools/#accessibility">Accessibility</a>
@@ -134,32 +135,28 @@ left = battery - used
       </div>
     </section>
   </main>
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <a href="#top" class="brand" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
-        
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="mark" href="#top" aria-label="SudoStudy home"><img src="assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="for-students/">For students</a>
+          <a href="for-teachers/">For teachers</a>
+          <a href="for-schools/">For schools</a>
+          <a href="demo/">Demo</a>
+          <a href="#join">Join the waitlist</a>
+          <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
+        </nav>
       </div>
-
-      <div class="footer-links">
-        <a href="for-students/">For students</a>
-        <a href="for-teachers/">For teachers</a>
-        <a href="demo/">Demo</a>
-        <a href="#join">Waitlist</a>
-        <a href="for-schools/">Buying, privacy and security</a>
-        <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
-      </div>
-    </div>
-    <div class="container">
-      <div class="legal">
-        <p>SudoStudy is independent and is not affiliated with College Board, CompTIA, the Python Software Foundation or MITRE. CompTIA, Security+, A+ and Network+ are trademarks of CompTIA, Inc. Python is a registered trademark of the Python Software Foundation. Some content draws on public NIST publications and MITRE ATT&amp;CK®; ATT&amp;CK® is a registered trademark of The MITRE Corporation, used under its terms of use. All study content is original.</p>
-        <p>© 2026 SudoStudy. All rights reserved.</p>
+      <div class="foot-legal">
+      <p>SudoStudy is independent and is not affiliated with College Board, CompTIA, the Python Software Foundation or MITRE. CompTIA, Security+, A+ and Network+ are trademarks of CompTIA, Inc. Python is a registered trademark of the Python Software Foundation. Some content draws on public NIST publications and MITRE ATT&amp;CK®; ATT&amp;CK® is a registered trademark of The MITRE Corporation, used under its terms of use. All study content is original.</p>
+      <p>© 2026 SudoStudy. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
 
-  <script src="assets/site-nav.js"></script>
+  <script src="assets/site-nav.js?v=2"></script>
   <script src="assets/waitlist-config.js"></script>
   <script src="assets/landing.js?v=2"></script>
   <script src="assets/home.js?v=4"></script>

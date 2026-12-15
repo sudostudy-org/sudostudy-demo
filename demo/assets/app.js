@@ -1,9 +1,9 @@
 // Demo shell: a hash router (#home, #python/<id>, #bits, #terminal, #teachers) and the home and teacher views.
 import { h, loadPassed, resetProgress, stagger, enter, grow, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
-import { renderPythonLab } from "./python-view.js?v=4";
-import { renderBits } from "./bits.js?v=2";
-import { renderTerminal } from "./terminal-view.js";
+import { renderPythonLab } from "./python-view.js?v=5";
+import { renderBits } from "./bits.js?v=3";
+import { renderTerminal } from "./terminal-view.js?v=2";
 
 const view = document.getElementById("view");
 const ALL = [...pythonLabs.map((l) => l.id), "bits", "terminal"];
@@ -52,8 +52,8 @@ function renderHome() {
       h("h1", {}, "Try a lab", h("span", {}, ".")),
       h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser. No account needed."),
       h("div", { class: "row" },
-        h("a", { class: "btn btn-primary", href }, !next ? "View sample class" : count ? "Continue to next lab" : "Start Python · 5 min", h("span", { "aria-hidden":"true" }, "→")),
-        next ? h("a", { class: "btn btn-ghost", href: "#teachers" }, "View sample class") : null),
+        h("a", { class: "btn btn-primary", href }, !next ? "View a sample class" : count ? "Continue to next lab" : "Start the Python lab", h("span", { "aria-hidden":"true" }, "→")),
+        next ? h("a", { class: "btn btn-ghost", href: "#teachers" }, "View a sample class") : null),
     ),
     h("div", { class: "progress" },
       h("strong", {}, count === ALL.length ? "All labs passed" : "Your progress"),
@@ -68,7 +68,7 @@ function renderHome() {
           card("#terminal", "Cybersecurity", "Fix file permissions", "Choose who can read a file in a simulated Linux terminal.", "10 min", passed.has("terminal"))))),
     h("section", { class: "classroom-preview" },
       h("div", {}, h("h2", {}, "Teaching a class?"), h("p", {}, "See attempts, passed labs and common mistakes in a sample gradebook.")),
-      h("a", { href:"#teachers", class:"btn btn-ghost" }, "Explore teacher view →")),
+      h("a", { href:"#teachers", class:"btn btn-ghost" }, "View a sample class →")),
   );
   requestAnimationFrame(() => grow(bar, count / ALL.length));
   return page;
@@ -107,7 +107,7 @@ function renderTeachers() {
   ];
   const page = h("div", { class: "single teachers" },
     h("section", { class: "pane" },
-      h("p", { class: "eyebrow" }, "For teachers"),
+      h("p", { class: "eyebrow" }, "Sample class"),
       h("h1", {}, "Class progress"),
       h("p", { class: "lead" }, "This sample shows which labs students passed, how many tries they made and where they need help."),
       table, roster,

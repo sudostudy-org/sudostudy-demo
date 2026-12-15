@@ -6,37 +6,44 @@
   <title>For teachers | Teaching computer science with SudoStudy</title>
   <meta name="description" content="Share a lesson goal with SudoStudy. We’ll recommend a Python or cybersecurity lab or build a custom activity for your class.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SudoStudy">
+  <meta property="og:title" content="For teachers | Teaching computer science with SudoStudy">
+  <meta property="og:description" content="Share a lesson goal with SudoStudy. We’ll recommend a Python or cybersecurity lab or build a custom activity for your class.">
+  <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
+  <meta property="og:image:alt" content="SudoStudy logo">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/classroom-home.css">
-  <link rel="stylesheet" href="../assets/sky.css">
-  <link rel="stylesheet" href="../assets/district.css">
-  <link rel="stylesheet" href="../assets/site-nav.css">
-  <link rel="stylesheet" href="../assets/audience.css">
+  <link rel="stylesheet" href="../assets/classroom-home.css?v=2">
+  <link rel="stylesheet" href="../assets/sky.css?v=2">
+  <link rel="stylesheet" href="../assets/district.css?v=2">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=2">
+  <link rel="stylesheet" href="../assets/audience.css?v=2">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site">
     <div class="mast">
       <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
-      <a class="mobile-home" href="../">Home</a>
-      <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
       <nav id="navigation" aria-label="Primary">
         <a class="home-tab" href="../">Home</a>
         <a href="../for-students/">For students</a>
         <a href="../for-teachers/" aria-current="page">For teachers</a>
         <a href="../for-schools/">For schools</a>
-        <a href="../#contact">Contact</a>
         <a href="../demo/">Demo</a>
+        <a href="../#contact">Contact</a>
       </nav>
-      <div class="actions-site">
+      <div class="quick">
+        <a class="mobile-home" href="../">Home</a>
         <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
-        <a class="wait" href="../#join" aria-label="Join the waitlist"><span class="join-verb">Join&nbsp;</span><span class="article">the&nbsp;</span>waitlist</a>
+        <a class="wait" href="../#join" aria-label="Join the waitlist"><span class="join-verb">Join the&nbsp;</span>waitlist</a>
+        <button hidden id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
-    
   </header>
   <main id="content" class="aud">
   <section class="district-intro"><div class="container">
@@ -82,29 +89,30 @@
     <div><small>03</small><h3>Review projects</h3><p>Read submissions, score projects with a rubric and export grades as a CSV file for your spreadsheet.</p></div>
   </div></section>
   <section class="container feature">
-    <div><p class="kicker">Planning your first lesson</p><h2>Start with one lab.</h2><p>Run the battery example together. Ask students to predict what will happen if the phone uses more power. Then let them write and check the calculation themselves.</p><a class="link" href="../demo/#python/variables">Open the 5-minute Python lab</a></div>
-    <div class="aside"><h3>Beyond Python</h3><p>Choose guided labs by topic and difficulty. Start with file permissions, move to diagnosing a network connection and ask students to explain which security alerts they would investigate first.</p><h3>Bring SudoStudy to your school</h3><p>We’re planning a spring 2027 pilot in Illinois. The public demo uses sample data. Joining the waitlist gets you updates. District approval and a data agreement come before student access.</p><div class="links"><a class="btn" href="../#join">Join the waitlist</a><a href="../for-schools/#buying">Request pricing</a></div></div>
+    <div><p class="kicker">Planning your first lesson</p><h2>Start with one lab.</h2><p>Run the battery example together. Ask students to predict what will happen if the phone uses more power. Then let them write and check the calculation themselves.</p><a class="link" href="../demo/#python/variables">Start the Python lab</a></div>
+    <div class="aside"><h3>Beyond Python</h3><p>Choose guided labs by topic and difficulty. Start with file permissions, move to diagnosing a network connection and ask students to explain which security alerts they would investigate first.</p><h3>Bring SudoStudy to your school</h3><p>We’re planning a spring 2027 pilot in Illinois. The public demo uses sample data. Joining the waitlist gets you updates. District approval and a data agreement come before student access.</p><div class="links"><a class="btn" href="../#join">Join the waitlist</a><a href="../for-schools/#buying">Request an estimate</a></div></div>
   </section>
 </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <a href="../" class="brand" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="../for-students/">For students</a>
+          <a href="../for-teachers/">For teachers</a>
+          <a href="../for-schools/">For schools</a>
+          <a href="../demo/">Demo</a>
+          <a href="../#join">Join the waitlist</a>
+          <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
+        </nav>
       </div>
-      <div class="footer-links">
-        <a href="../for-students/">For students</a>
-        <a href="../for-teachers/">For teachers</a>
-        <a href="../for-schools/">For schools</a><a href="../demo/">Demo</a><a href="../#join">Waitlist</a>
-        <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
-      </div>
-    </div>
-    <div class="container">
-      <div class="legal">
-        <p>© 2026 SudoStudy. All rights reserved.</p>
+      <div class="foot-legal">
+      <p>SudoStudy is independent and is not affiliated with College Board, CompTIA, the Python Software Foundation or MITRE. CompTIA, Security+, A+ and Network+ are trademarks of CompTIA, Inc. Python is a registered trademark of the Python Software Foundation. Some content draws on public NIST publications and MITRE ATT&amp;CK®; ATT&amp;CK® is a registered trademark of The MITRE Corporation, used under its terms of use. All study content is original.</p>
+      <p>© 2026 SudoStudy. All rights reserved.</p>
       </div>
     </div>
   </footer>
-  <script src="../assets/site-nav.js"></script>
+  <script src="../assets/site-nav.js?v=2"></script>
 </body>
 </html>

@@ -2,15 +2,14 @@
 .aud .district-intro h1{max-width:19ch}
 .aud .fine,.aud .hint{font-size:.94rem;color:#c9d2ea;margin-top:16px}
 .aud .feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;padding-block:clamp(48px,6vw,88px)}
-.aud .feature h2{font-size:clamp(2rem,3vw,2.9rem);margin-bottom:16px}
 .aud .feature p:not(.kicker){max-width:52ch}
-.aud .link,.aud .aside .links{margin-top:16px}
-.aud .widget{background:linear-gradient(120deg,#182844,#111c31);border:1px solid #374664;border-radius:20px;padding:clamp(18px,2.5vw,34px);box-shadow:0 14px 54px #05091977}
+.aud .link,.aud .aside .links{margin-top:12px}
+.aud .widget{background:linear-gradient(120deg,#182844,#111c31);border:1px solid #374664;border-radius:16px;padding:clamp(18px,2.5vw,34px);box-shadow:0 14px 54px #05091977}
 .aud .eyeline,.aud .readout,.aud summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:1rem;color:white;font-weight:700}
 .aud .eyeline span,.aud summary span{color:#ffbd9b;font-size:.92rem}
 .bits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 14px}
 .bits button{font:700 1.55rem Figtree,system-ui;color:#e3eaff;background:#0a1223;border:1px solid #465776;padding:12px 2px;border-radius:12px}
-.bits button span{display:block;font:600 1rem monospace;margin-top:7px;color:#a8b8d2}
+.bits button span{display:block;font:600 1rem var(--code);margin-top:7px;color:#a8b8d2}
 .bits button[aria-pressed=true]{color:#9cf1db;border-color:#8ae7cb;background:#143d41}
 .bits button[aria-pressed=true] span{color:#9cf1db}
 .bits button:hover{border-color:white}
@@ -36,7 +35,6 @@
 .paths p{grid-column:2/-1}
 .paths>a:after{grid-row:1;grid-column:3}
 .aud .aside{padding-left:16px}
-.aud .district-intro h1{font-size:clamp(1.96rem,8vw,3.6rem)}
 }
 .follow{margin-top:20px}
 

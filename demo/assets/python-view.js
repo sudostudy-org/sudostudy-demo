@@ -1,5 +1,6 @@
 // One Python lab: lesson and worked example on the left, the editor and checks on the right.
 import { h, markPassed, loadPassed, stagger, pop, shake, enter } from "./ui.js";
+import { jump } from "./jump.js";
 import { pythonLabs, errorHelp } from "./labs.js";
 import { runPython, warmUp, onStatus } from "./python.js";
 
@@ -44,16 +45,23 @@ function runnable(code, label) {
 /** A textarea editor with line numbers, Tab indenting and auto-indent after a colon. Esc then Tab leaves it. */
 function editor(initial, onChange) {
   const gutter = h("div", { class: "gutter", "aria-hidden": "true" });
-  const ta = h("textarea", { class: "editor-text", wrap: "off", spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-label": "Your Python code. Press Escape, then Tab, to leave the editor." });
+  const ta = h("textarea", { class: "editor-text", wrap: "off", spellcheck: "false", autocapitalize: "off", autocomplete: "off", autocorrect: "off", "aria-label": "Your Python code. Press Escape, then Tab, to leave the editor." });
   ta.value = initial;
   let escaped = false;
   const sync = () => {
     const n = ta.value.split("\n").length;
     gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
     gutter.scrollTop = ta.scrollTop;
+    edge();
   };
   ta.addEventListener("input", () => { sync(); onChange(ta.value); });
-  ta.addEventListener("scroll", () => { gutter.scrollTop = ta.scrollTop; });
+  // iPhones hide scrollbars, so show when a line continues past the right edge.
+  const note = h("p", { class: "editor-note", hidden: true }, "Swipe or scroll sideways to see the whole line.");
+  const edge = () => {
+    box.classList.toggle("more", ta.scrollWidth - ta.clientWidth - ta.scrollLeft > 4);
+    note.hidden = ta.scrollWidth - ta.clientWidth <= 4;
+  };
+  ta.addEventListener("scroll", () => { gutter.scrollTop = ta.scrollTop; edge(); });
   ta.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { escaped = true; return; }
     if (e.key === "Tab" && !escaped && !e.shiftKey) {
@@ -71,8 +79,11 @@ function editor(initial, onChange) {
     }
     if (e.key !== "Escape") escaped = false;
   });
+  const box = h("div", { class: "editor" }, gutter, ta);
   sync();
-  return { el: h("div", { class: "editor" }, gutter, ta), ta, set(v) { ta.value = v; sync(); onChange(v); } };
+  const watch = new ResizeObserver(edge);
+  watch.observe(ta);
+  return { el: h("div", { class: "editor-wrap" }, box, note), stop: () => watch.disconnect(), ta, set(v) { ta.value = v; sync(); onChange(v); } };
 }
 
 export function renderPythonLab(id, go) {
@@ -202,19 +213,9 @@ export function renderPythonLab(id, go) {
     onchange: (e) => { location.hash = "python/" + e.target.value; },
   }, pythonLabs.map((item, i) => h("option", { value: item.id, selected: i === index }, i + 1 + ". " + item.title)));
   lesson.querySelector(".eyebrow").after(picker);
-  // On narrow screens the lesson and editor stack, so these jump between them.
-  const jump = (target, text) => h("button", {
-    type: "button",
-    class: "btn btn-ghost btn-sm lab-jump",
-    onclick: () => {
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "start" });
-    },
-  }, text);
   lesson.querySelector("h1").after(jump(work, "Go to editor \u2193"));
   work.prepend(jump(lesson, "Back to lesson \u2191"));
   const view = h("div", { class: "split" }, lesson, work);
-  view.cleanup = stop;
+  view.cleanup = () => { stop(); ed.stop(); };
   return view;
 }
