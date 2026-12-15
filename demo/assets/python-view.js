@@ -126,7 +126,9 @@ export function renderPythonLab(id, go) {
   const runBtn = h("button", { class: "btn btn-ghost", type: "button" }, "Run");
   const checkBtn = h("button", { class: "btn btn-primary", type: "button" }, "Check my code");
   const resetBtn = h("button", { class: "btn btn-link btn-sm", type: "button" }, "Start over");
-  resetBtn.addEventListener("click", () => { ed.set(lab.starter); results.replaceChildren(); out.replaceChildren(); passBadge.hidden = true; });
+  resetBtn.addEventListener("click", () => {
+    if (ed.ta.value !== lab.starter && !confirm("Replace your code with the starter code?")) return;
+    ed.set(lab.starter); results.replaceChildren(); out.replaceChildren(); passBadge.hidden = true; });
 
   async function go2(withChecks) {
     runBtn.disabled = checkBtn.disabled = true;
