@@ -11,25 +11,40 @@
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/demo.css?v=3">
-  <link rel="modulepreload" href="assets/app.js?v=3">
+  <link rel="stylesheet" href="assets/demo.css?v=4">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="modulepreload" href="assets/app.js?v=4">
   <script src="assets/motion.js?v=1" defer></script>
-  <script type="module" src="assets/app.js?v=3"></script>
+  <script src="../assets/site-nav.js" defer></script>
+  <script type="module" src="assets/app.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#view" id="skip-demo">Skip to the activity</a>
-  <header class="top">
-    <div class="top-in">
-      <a class="brand" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png?v=2" alt="SudoStudy" width="141" height="30"></a>
-      <nav class="nav" aria-label="Demo">
+  <header class="site">
+    <div class="mast">
+      <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
+      <a class="mobile-home" href="../">Home</a>
+      <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation" aria-label="Primary">
+        <a class="home-tab" href="../">Home</a>
+        <a href="../for-students/">For students</a>
+        <a href="../for-teachers/">For teachers</a>
+        <a href="../for-schools/">For schools</a>
+        <a href="../#contact">Contact</a>
+        <a href="../demo/" aria-current="page">Demo</a>
+      </nav>
+      <div class="actions-site">
+        <a class="signin" href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
+        <a class="wait" href="../#join" aria-label="Join the waitlist"><span class="join-verb">Join&nbsp;</span><span class="article">the&nbsp;</span>waitlist</a>
+      </div>
+    </div>
+    <div class="sub"><nav class="nav" aria-label="Demo">
         <a href="#home" data-nav="home">Overview</a>
         <a href="#python/variables" data-nav="python">Python</a>
         <a href="#bits" data-nav="bits">Binary</a>
         <a href="#terminal" data-nav="terminal">Terminal</a>
-        <a href="#teachers" data-nav="teachers">Teachers</a>
-      </nav>
-      <a class="schools-link" href="../for-schools/">For schools</a>
-    </div>
+        <a href="#teachers" data-nav="teachers" aria-label="Sample class"><span>Sample&nbsp;</span>class</a>
+      </nav></div>
   </header>
 
   <main class="main" id="view" tabindex="-1">

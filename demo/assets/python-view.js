@@ -44,7 +44,7 @@ function runnable(code, label) {
 /** A textarea editor with line numbers, Tab indenting and auto-indent after a colon. Esc then Tab leaves it. */
 function editor(initial, onChange) {
   const gutter = h("div", { class: "gutter", "aria-hidden": "true" });
-  const ta = h("textarea", { class: "editor-text", spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-label": "Your Python code. Press Escape, then Tab, to leave the editor." });
+  const ta = h("textarea", { class: "editor-text", wrap: "off", spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-label": "Your Python code. Press Escape, then Tab, to leave the editor." });
   ta.value = initial;
   let escaped = false;
   const sync = () => {
@@ -109,7 +109,17 @@ export function renderPythonLab(id, go) {
   const out = outputBox();
   const results = h("ul", { class: "checks", "aria-live": "polite" });
   const passBadge = h("div", { class: "pass-banner", hidden: true, role: "status" });
-  const ed = editor(saved ?? lab.starter, (v) => { try { localStorage.setItem(draftKey, v); } catch { /* ignore */ } });
+  // Results belong to the code that produced them, so an edit clears them.
+  let revision = 0;
+  const ed = editor(saved ?? lab.starter, (v) => {
+    revision++;
+    if (out.childNodes.length || results.childNodes.length || !passBadge.hidden) {
+      passBadge.hidden = true;
+      results.replaceChildren();
+      out.textContent = "Code changed. Run or check it again.";
+    }
+    try { localStorage.setItem(draftKey, v); } catch { /* ignore */ }
+  });
 
   let hintsShown = 0;
   const hintList = h("ol", { class: "hints" });
@@ -131,11 +141,18 @@ export function renderPythonLab(id, go) {
     ed.set(lab.starter); results.replaceChildren(); out.replaceChildren(); passBadge.hidden = true; });
 
   async function go2(withChecks) {
-    runBtn.disabled = checkBtn.disabled = true;
+    const submitted = revision;
+    runBtn.disabled = checkBtn.disabled = resetBtn.disabled = true;
     const label = withChecks ? checkBtn : runBtn;
     const old = label.textContent;
     label.textContent = withChecks ? "Checking..." : "Running...";
     const res = await runPython(ed.ta.value, withChecks ? lab.checks : "");
+    label.textContent = old;
+    runBtn.disabled = checkBtn.disabled = resetBtn.disabled = false;
+    if (submitted !== revision) {
+      out.textContent = "Code changed. Run or check it again.";
+      return;
+    }
     showResult(out, res);
     results.replaceChildren();
     if (withChecks) {
@@ -162,8 +179,6 @@ export function renderPythonLab(id, go) {
         shake(results);
       }
     }
-    label.textContent = old;
-    runBtn.disabled = checkBtn.disabled = false;
   }
   runBtn.addEventListener("click", () => go2(false));
   checkBtn.addEventListener("click", () => go2(true));
@@ -181,6 +196,24 @@ export function renderPythonLab(id, go) {
     h("div", { class: "hint-box" }, hintBtn, hintList),
   );
 
+  const picker = h("select", {
+    class: "lab-picker",
+    "aria-label": "Choose Python lab",
+    onchange: (e) => { location.hash = "python/" + e.target.value; },
+  }, pythonLabs.map((item, i) => h("option", { value: item.id, selected: i === index }, i + 1 + ". " + item.title)));
+  lesson.querySelector(".eyebrow").after(picker);
+  // On narrow screens the lesson and editor stack, so these jump between them.
+  const jump = (target, text) => h("button", {
+    type: "button",
+    class: "btn btn-ghost btn-sm lab-jump",
+    onclick: () => {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    },
+  }, text);
+  lesson.querySelector("h1").after(jump(work, "Go to editor \u2193"));
+  work.prepend(jump(lesson, "Back to lesson \u2191"));
   const view = h("div", { class: "split" }, lesson, work);
   view.cleanup = stop;
   return view;
