@@ -10,58 +10,58 @@
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/home.css?v=3">
-  <link rel="stylesheet" href="../assets/for-schools.css?v=1">
+  <link rel="stylesheet" href="../assets/classroom-home.css">
+  <link rel="stylesheet" href="../assets/sky.css">
+  <link rel="stylesheet" href="../assets/district.css">
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="container nav-inner">
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="container bar">
       <a href="../" class="brand" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30" /></a>
-      <div class="nav-actions">
-        <a href="../#join" class="btn btn-primary btn-sm">Join the waitlist</a>
-      </div>
+      <a class="btn join" href="../#join">Join the waitlist</a>
+      <button hidden id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation" aria-label="Primary">
+        <a href="../#students">For students</a>
+        <a href="../#teachers">For teachers</a>
+        <a href="#content" aria-current="page">For schools</a>
+        <a href="#support">Contact</a>
+        <a href="../demo/">Demo</a>
+        <a href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
+      </nav>
     </div>
   </header>
-
-  <main class="fs">
-    <div class="container fs-layout">
-
-      <nav class="fs-toc" aria-label="On this page">
-        <p class="fs-toc-title">On this page</p>
-        <a href="#status">Where things stand</a>
-        <a href="#buying">Buying SudoStudy</a>
-        <a href="#privacy">Student privacy</a>
-        <a href="#security">Security</a>
-        <a href="#accessibility">Accessibility</a>
-        <a href="#providers">Service providers</a>
-        <a href="#support">Support</a>
-        <a href="#documents">Agreements</a>
+  <main id="content">
+    <section class="district-intro">
+      <div class="container">
+        <p class="kicker">For schools and districts</p>
+        <h1>Plan your classroom pilot<span>.</span></h1>
+        <p>Explore Python projects and cybersecurity labs for grades 9–12. Review pricing, student privacy and what your district needs before students sign in.</p>
+        <div class="links"><a class="btn" href="../demo/">Try the demo <span aria-hidden="true">→</span></a><a href="#buying">Estimate your cost ↓</a></div>
+      </div>
+    </section>
+    <div class="container guide">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#status">Pilot overview</a><a href="#buying">Pricing and payment</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Support</a><a href="#documents">Agreements</a>
       </nav>
-
-      <div class="fs-body">
-        <p class="eyebrow">For schools and districts</p>
-        <h1>Buying, privacy and security</h1>
-        <p class="lead">The answers a principal, district IT or purchasing office usually needs before a pilot. Each item is labeled so you can see what is true today and what we will have in place before real students sign in.</p>
-
-        <ul class="fs-legend" aria-label="Labels used on this page">
-          <li><span class="fs-tag fs-now">In place</span> true today</li>
-          <li><span class="fs-tag fs-pilot">Before the pilot</span> a commitment we will meet before any student signs in</li>
-        </ul>
-        <p class="fs-updated">Last updated December 6, 2026.</p>
-
-        <section id="status" class="fs-section">
-          <h2>Where things stand</h2>
-          <ul class="fs-list">
-            <li><span class="fs-tag fs-now">In place</span> The public demo runs entirely in the browser with made-up data. It has no student accounts and collects no student information.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Pilot classrooms start in spring 2027, in one to three Illinois classrooms. Real students use SudoStudy only after the classroom server is running and the district has signed a student data privacy agreement.</li>
-          </ul>
+      <div class="policy">
+        <section id="status">
+          <h2>Pilot overview</h2>
+          <div class="timeline">
+            <div><h3>Try it today</h3><p>The public demo runs in your browser with sample classes. No account or student information is needed.</p></div>
+            <div><h3>Spring 2027 pilot</h3><p>We’re planning a pilot in one to three Illinois classrooms. Before students join, the classroom server must be ready and the district must sign a data privacy agreement.</p></div>
+          </div>
         </section>
-
         <section id="buying" class="fs-section">
-          <h2>Buying SudoStudy</h2>
+          <h2>Pricing and payment</h2>
+          <p>Each semester costs <strong>$50 per student</strong> and <strong>$75 per teacher</strong>.</p>
+          <div id="estimate" hidden>
+            <label>Students<input id="students" type="number" min="0" step="1" value="25"></label>
+            <label>Teachers<input id="teachers" type="number" min="0" step="1" value="1"></label>
+            <div>Semester estimate<output for="students teachers" aria-live="polite"></output></div>
+          </div>
           <dl class="fs-terms">
-            <div><dt>Pilot pricing</dt><dd>$35 per student and $50 per teacher, per semester.</dd></div>
             <div><dt>Who counts</dt><dd>Students enrolled on day 15 of the semester, plus teachers with at least one class. Students added after day 15 are free for the rest of that semester.</dd></div>
             <div><dt>How you pay</dt><dd>We send an invoice, due 30 days from the invoice date. ACH or check by default. Card is accepted for orders under $1,000; orders of $1,000 or more are paid by ACH or check against a purchase order. District purchase orders are accepted.</dd></div>
             <div><dt>Refunds</dt><dd>Full refund if the district cancels within 30 days of the start date. After that, refunds are given if SudoStudy fails to provide the service or breaches the agreement.</dd></div>
@@ -73,32 +73,32 @@
         <section id="privacy" class="fs-section">
           <h2>Student privacy</h2>
           <ul class="fs-list">
-            <li><span class="fs-tag fs-now">In place</span> No ads, and we never sell student data.</li>
-            <li><span class="fs-tag fs-now">In place</span> No student data is sent to any AI service. Our development tools only ever see made-up data.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Built for grades 9 to 12. Our terms are for students 13 and older; any younger student uses SudoStudy only with the school's authorization.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Students and teachers sign in only with their school Google account (Microsoft sign-in is planned). There are no SudoStudy passwords.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> From sign-in we keep only three things: a stable account ID, the school email address and the display name.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> We store final submissions so teachers can grade them. For practice attempts we store counts, such as how many tries, not what the student typed.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Student data is kept while the district's contract is active. It is deleted within 30 days of the contract ending or of a district request, after the district has exported grades. Security logs are kept 90 days and database backups 7 days.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> The district, not individual teachers, signs the data privacy agreement. We use the Illinois National Data Privacy Agreement (IL-NDPA) and sign it before any student data is shared.</li>
+            <li><span class="fs-tag fs-now">Today</span> No ads, and we never sell student data.</li>
+            <li><span class="fs-tag fs-now">Today</span> No student data is sent to any AI service. We use made-up data during development.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Built for grades 9 to 12. Our terms are for students 13 and older; any younger student uses SudoStudy only with the school's authorization.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Students and teachers sign in only with their school Google account (Microsoft sign-in is planned). There are no SudoStudy passwords.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> We use an account ID, school email address and display name to identify each person.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> We store final submissions so teachers can grade them. For practice attempts we store counts, such as how many tries, not what the student typed.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Student data is kept while the district's contract is active. It is deleted within 30 days of the contract ending or of a district request, after the district has exported grades. Security logs are kept 90 days and database backups 7 days.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> The district signs the data privacy agreement. We use the Illinois National Data Privacy Agreement (IL-NDPA) and sign it before any student data is shared.</li>
           </ul>
         </section>
 
         <section id="security" class="fs-section">
           <h2>Security</h2>
           <ul class="fs-list">
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Hosted on Google Cloud. Data is encrypted in transit and at rest.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Each school's data is kept separate, and the server checks every request against the user's school and role. Teachers see only their own classes.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Answer keys are served only to teachers, and grades are checked on the server.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> If we confirm a breach affecting your students, we notify the district within 72 hours, or sooner if your agreement requires it.</li>
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Our security program is aligned with the NIST Cybersecurity Framework. We are not certified against it, and we do not hold SOC 2 or ISO 27001.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Hosted on Google Cloud. Data is encrypted in transit and at rest.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Each school's data is kept separate, and the server checks every request against the user's school and role. Teachers see only their own classes.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Answer keys are served only to teachers, and grades are checked on the server.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> If we confirm a breach affecting your students, we notify the district within 72 hours, or sooner if your agreement requires it.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> We aim to align our security program with the NIST Cybersecurity Framework. We are not certified against it, and we do not hold SOC 2 or ISO 27001.</li>
           </ul>
         </section>
 
         <section id="accessibility" class="fs-section">
           <h2>Accessibility</h2>
           <ul class="fs-list">
-            <li><span class="fs-tag fs-pilot">Before the pilot</span> Our target is WCAG 2.1 AA for the full teacher and student experience, including labs. We test with a keyboard, a screen reader and automated tools, and share the results with districts on request.</li>
+            <li><span class="fs-tag fs-pilot">Pilot commitment</span> Our target is WCAG 2.1 AA for the full teacher and student experience, including labs. We test with a keyboard, a screen reader and automated tools, and share the results with districts on request.</li>
           </ul>
         </section>
 
@@ -116,9 +116,9 @@
         </section>
 
         <section id="support" class="fs-section">
-          <h2>Support</h2>
+          <h2>Contact SudoStudy</h2>
           <ul class="fs-list">
-            <li><span class="fs-tag fs-now">In place</span> Email <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>. We reply within one school day. Security incidents are handled right away.</li>
+            <li><span class="fs-tag fs-now">Today</span><span>Email <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>. We reply within one school day. Security incidents are handled right away.</span></li>
           </ul>
         </section>
 
@@ -149,5 +149,6 @@
       </div>
     </div>
   </footer>
+  <script src="../assets/district.js"></script>
 </body>
 </html>
