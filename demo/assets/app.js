@@ -1,7 +1,7 @@
 // Demo shell: a hash router (#home, #python/<id>, #bits, #terminal, #teachers) and the home and teacher views.
-import { h, loadPassed, resetProgress, stagger, enter, grow, hoverLift, revealOnScroll } from "./ui.js";
+import { h, loadPassed, resetProgress, stagger, enter, grow, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
-import { renderPythonLab } from "./python-view.js";
+import { renderPythonLab } from "./python-view.js?v=3";
 import { renderBits } from "./bits.js?v=2";
 import { renderTerminal } from "./terminal-view.js";
 
@@ -20,44 +20,57 @@ function card(href, kicker, title, text, meta, passed) {
 
 function renderHome() {
   const passed = loadPassed();
-  const count = ALL.filter((id) => passed.has(id)).length;
+  const count = ALL.filter(id => passed.has(id)).length;
+  const next = ALL.find(id => !passed.has(id));
+  const href = !next ? "#teachers" : ["terminal", "bits"].includes(next) ? "#" + next : "#python/" + next;
   const bar = h("span", { class: "bar-fill" });
-  const reset = h("button", { class: "btn btn-link btn-sm", type: "button" }, "Reset progress");
-  reset.addEventListener("click", () => { resetProgress(); route(); });
+  const reset = h("button", { class: "btn btn-link", type: "button", onclick: () => {
+    if (confirm("Clear all passed marks on this device? Your saved code will stay.")) {
+      resetProgress();
+      route();
+    }
+  } }, "Reset progress");
 
-  const pyCards = pythonLabs.map((l, i) => card(`#python/${l.id}`, `Python ${i + 1}`, l.title, l.topic, `About ${l.minutes} min`, passed.has(l.id)));
+  const tasks = [
+    "Calculate how much battery your phone has left.",
+    "Use a score to decide whether a student passes.",
+    "Print a times table with a single loop.",
+    "Convert Celsius to Fahrenheit with a function.",
+    "Count the passing scores in a list."
+  ];
+  const labs = pythonLabs.map((lab, i) => {
+    const done = passed.has(lab.id);
+    return h("a", { class: "lesson-row" + (done ? " complete" : ""), href: "#python/" + lab.id },
+      h("span", { class: "number", "aria-hidden": "true" }, done ? "✓" : String(i+1).padStart(2,"0")),
+      h("span", { class: "lesson-name" }, h("strong", {}, lab.title), h("span", {}, tasks[i])),
+      h("span", { class: "duration" }, done ? "Passed" : lab.minutes + " min"),
+      h("span", { class: "arrow", "aria-hidden": "true" }, "→"));
+  });
   const page = h("div", { class: "home" },
     h("section", { class: "hero" },
-      h("p", { class: "eyebrow" }, "SudoStudy demo"),
-      h("h1", {}, "Try the labs your students would use."),
-      h("p", { class: "lead" }, "Write real Python in the browser and get checked on the spot, with a lesson and a worked example beside the code. Seven short activities, about 45 minutes in all. No account and nothing to install."),
-      h("div", { class: "progress" },
-        h("span", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(ALL.length), "aria-valuenow": String(count), "aria-label": "Activities passed" }, bar),
-        h("span", { class: "progress-text" }, `${count} of ${ALL.length} passed`),
-        count ? reset : null,
-      ),
+      h("p", { class: "eyebrow" }, "Interactive demo"),
+      h("h1", {}, "Try a lab", h("span", {}, ".")),
+      h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser. No account needed."),
+      h("div", { class: "row" },
+        h("a", { class: "btn btn-primary", href }, !next ? "View sample class" : count ? "Continue to next lab" : "Start Python · 5 min", h("span", { "aria-hidden":"true" }, "→")),
+        next ? h("a", { class: "btn btn-ghost", href: "#teachers" }, "View sample class") : null),
     ),
-    h("section", { class: "group" },
-      h("h2", {}, "Intro to Python"),
-      h("p", { class: "group-text" }, "The topics most high school courses start with. Each lab checks your code by running it, then tells you exactly what to fix."),
-      h("div", { class: "cards" }, pyCards),
-    ),
-    h("section", { class: "group" },
-      h("h2", {}, "Beyond code"),
-      h("p", { class: "group-text" }, "A taste of the computer science and cybersecurity labs that sit beside the Python course."),
-      h("div", { class: "cards" },
-        card("#bits", "Computer science", "Binary numbers", "Flip bits to build numbers and see how computers store them.", "About 5 min", passed.has("bits")),
-        card("#terminal", "Cybersecurity", "Fix file permissions", "Use a real-feeling Linux terminal to give one account access and keep another out.", "About 10 min", passed.has("terminal")),
-        card("#teachers", "For teachers", "What you see", "A sample class: who passed, who is stuck and where.", "About 2 min", false),
-      ),
-    ),
+    h("div", { class: "progress" },
+      h("strong", {}, count === ALL.length ? "All labs passed" : "Your progress"),
+      h("span", { class:"bar", role:"progressbar", "aria-valuemin":"0", "aria-valuemax": String(ALL.length), "aria-valuenow":String(count), "aria-label":"Labs passed" }, bar),
+      h("span", { class: "progress-text" }, count + " of " + ALL.length + " passed"),
+      count ? reset : null),
+    h("div", { class: "catalog" },
+      h("section", { class: "group" }, h("h2", {}, "Python labs"), h("div", { class:"lessons" }, labs)),
+      h("section", { class:"group" }, h("h2", {}, "More labs"),
+        h("div", { class: "cards" },
+          card("#bits", "Computer science", "Binary numbers", "Flip eight switches to match a target number.", "5 min", passed.has("bits")),
+          card("#terminal", "Cybersecurity", "Fix file permissions", "Choose who can read a file in a simulated Linux terminal.", "10 min", passed.has("terminal"))))),
+    h("section", { class: "classroom-preview" },
+      h("div", {}, h("h2", {}, "Teaching a class?"), h("p", {}, "See attempts, passed labs and common mistakes in a sample gradebook.")),
+      h("a", { href:"#teachers", class:"btn btn-ghost" }, "Explore teacher view →")),
   );
-  requestAnimationFrame(() => {
-    stagger(page.querySelectorAll(".hero > *"), { y: 30 });
-    stagger(page.querySelectorAll(".card"), { delay: 0.2 });
-    grow(bar, count / ALL.length);
-    hoverLift(".card", page);
-  });
+  requestAnimationFrame(() => grow(bar, count / ALL.length));
   return page;
 }
 
@@ -78,6 +91,14 @@ function renderTeachers() {
     h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Student"), labs.map((l) => h("th", { scope: "col" }, l)), h("th", { scope: "col" }, "Stuck on"))),
     h("tbody", {}, rows.map(([name, cells, stuck]) => h("tr", {}, h("th", { scope: "row" }, name), cells.map(cell), h("td", { class: "t-stuck" }, stuck || "-")))),
   ));
+  const roster = h("div", { class: "roster" },
+    h("p", {}, "Sample class · Select a student for lab details."),
+    rows.map(([name, cells, stuck]) => h("details", {},
+      h("summary", {}, name, h("span", {}, cells.filter(value => value === "P").length + " of " + labs.length + " passed")),
+      stuck ? h("p", {}, stuck) : null,
+      h("dl", {}, cells.map((value, i) => h("div", {},
+        h("dt", {}, labs[i]), h("dd", { class: value === "P" ? "t-pass" : value ? "t-try" : "t-none" },
+          value === "P" ? "Passed" : value ? value + " tries" : "Not started")))))));
   const points = [
     ["Assign by unit", "Pick a unit or a single lab for a class and set when it opens and when it's due."],
     ["See who is stuck", "Every task is checked automatically, so you see who passed, how many tries others have taken, and which check they keep failing."],
@@ -87,25 +108,27 @@ function renderTeachers() {
   const page = h("div", { class: "single teachers" },
     h("section", { class: "pane" },
       h("p", { class: "eyebrow" }, "For teachers"),
-      h("h1", {}, "See where each student gets stuck."),
-      h("p", { class: "lead" }, "Students work through the same labs you just tried. You get one view of the whole class."),
-      table,
+      h("h1", {}, "Class progress"),
+      h("p", { class: "lead" }, "This sample shows which labs students passed, how many tries they made and where they need help."),
+      table, roster,
+      h("h2", {}, "Classroom tools"),
       h("div", { class: "points" }, points.map(([t, d]) => h("div", { class: "point" }, h("h3", {}, t), h("p", {}, d)))),
       h("div", { class: "cta" },
-        h("h2", {}, "Available to schools in early 2027."),
-        h("p", {}, "Join the waitlist and we'll reach out when your school can start. We also build custom labs that fit the course you already teach."),
-        h("a", { class: "btn btn-primary", href: "../#join" }, "Join the waitlist"),
+        h("h2", {}, "Interested in the spring 2027 pilot?"),
+        h("p", {}, "We’re planning a small pilot with Illinois high schools. Review pricing and privacy with your district."),
+        h("div", { class:"row" }, h("a", { class:"btn btn-primary", href:"../for-schools/" }, "For schools"), h("a", { class: "btn btn-ghost", href: "../#join" }, "Join the waitlist")),
       ),
     ),
   );
   requestAnimationFrame(() => {
-    stagger(page.querySelectorAll(".class-table tbody tr"), { y: 16, delay: 0.15 });
+    if (table.offsetWidth) stagger(page.querySelectorAll(".class-table tbody tr"), { y: 16, delay: 0.15 });
     revealOnScroll(page.querySelectorAll(".point, .cta"));
   });
   return page;
 }
 
 function route() {
+  const wasOpen = !!current;
   const hash = location.hash.replace(/^#\/?/, "") || "home";
   const [name, arg] = hash.split("/");
   current?.cleanup?.();
@@ -117,6 +140,7 @@ function route() {
   if (!next) next = renderHome();
   current = next;
   view.replaceChildren(next);
+  if (wasOpen) view.focus({ preventScroll:true });
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const on = a.dataset.nav === name || (name === "home" && a.dataset.nav === "home") || (!["python", "bits", "terminal", "teachers"].includes(name) && a.dataset.nav === "home");
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -130,5 +154,9 @@ function route() {
   document.title = (h1 && !next.classList.contains("home") ? h1.textContent + " | " : "") + "SudoStudy demo";
 }
 
+document.querySelector("#skip-demo").addEventListener("click", event => {
+  event.preventDefault();
+  view.focus();
+});
 window.addEventListener("hashchange", route);
 route();
