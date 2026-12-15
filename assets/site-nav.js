@@ -3,7 +3,7 @@
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#navigation');
 const quick = menu.parentElement;
-const narrow = matchMedia('(max-width: 1000px)');
+const narrow = matchMedia('(max-width: 1200px)');
 function setMenu(open) {
   nav.hidden = narrow.matches && !open;
   menu.setAttribute('aria-expanded', String(open));
