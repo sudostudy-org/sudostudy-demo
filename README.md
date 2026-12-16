@@ -36,7 +36,9 @@ From the cybersecurity labs and the study tools in the demo.
 
 sudostudy.org is plain HTML, CSS and JavaScript with no build step. Waitlist signups go to a Google Form. Estimate requests go to a Google Apps Script web app (`backend/estimate.gs` is a copy of its code), which emails team@sudostudy.org through Resend. Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
 
-Every page repeats the same header and footer, styled by `assets/site-nav.css`, which also holds the shared brand colors. Change them in all five `index.html` files and `404.html` together, and raise the `?v=` number on any CSS or JavaScript file you edit. GitHub Pages shows `404.html` for any address that doesn't exist, at any depth, so its links start with `/`.
+Every page repeats the same header and footer, styled by `assets/site-nav.css`, which also holds the shared brand colors. Change them in all six `index.html` files and `404.html` together, and raise the `?v=` number on any CSS or JavaScript file you edit. GitHub Pages shows `404.html` for any address that doesn't exist, at any depth, so its links start with `/`.
+
+`privacy/` is the notice for this website only. If a form, a provider or what is stored changes, update it and its date in the same pull request.
 
 ## Roadmap
 
