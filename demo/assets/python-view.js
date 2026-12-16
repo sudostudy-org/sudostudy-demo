@@ -124,14 +124,17 @@ function editor(initial, onChange) {
   return { el: h("div", { class: "editor-wrap" }, box, note), stop: () => watch.disconnect(), ta, set(v) { ta.value = v; sync(); onChange(v); } };
 }
 
-export function renderPythonLab(id, go) {
+export function renderPythonLab(id, sample = null) {
   const index = pythonLabs.findIndex((l) => l.id === id);
   const lab = pythonLabs[index];
   if (!lab) return null;
   warmUp();
   const draftKey = `sudostudy.demo.code.${lab.id}.v1`;
-  let saved = null;
-  try { saved = localStorage.getItem(draftKey); } catch { /* ignore */ }
+  // A teacher can try a fictional submission without changing their own work.
+  let initial = sample?.code ?? lab.starter;
+  if (!sample) {
+    try { initial = localStorage.getItem(draftKey) ?? initial; } catch { /* ignore */ }
+  }
 
   // ----- left: lesson -----
   const notes = h("dl", { class: "notes" }, lab.example.notes.map(([line, note]) => [h("dt", {}, h("code", {}, line.trim())), h("dd", {}, note)]));
@@ -173,13 +176,14 @@ export function renderPythonLab(id, go) {
   const passBadge = h("div", { class: "pass-banner", hidden: true, role: "status" });
   // Results belong to the code that produced them, so an edit clears them.
   let revision = 0;
-  const ed = editor(saved ?? lab.starter, (v) => {
+  const ed = editor(initial, (v) => {
     revision++;
     if (out.childNodes.length || results.childNodes.length || !passBadge.hidden) {
       passBadge.hidden = true;
       results.replaceChildren();
       out.textContent = "Code changed. Run or check it again.";
     }
+    if (sample) return;
     try { localStorage.setItem(draftKey, v); } catch { /* ignore */ }
   });
 
@@ -198,9 +202,15 @@ export function renderPythonLab(id, go) {
   const runBtn = h("button", { class: "btn btn-ghost", type: "button" }, "Run");
   const checkBtn = h("button", { class: "btn btn-primary", type: "button" }, "Check my code");
   const resetBtn = h("button", { class: "btn btn-link btn-sm", type: "button" }, "Start over");
+  const resetCode = sample?.code ?? lab.starter;
+  const resetMessage = sample ? "Restore the sample submission?" : "Replace your code with the starter code?";
   resetBtn.addEventListener("click", () => {
-    if (ed.ta.value !== lab.starter && !confirm("Replace your code with the starter code?")) return;
-    ed.set(lab.starter); results.replaceChildren(); out.replaceChildren(); passBadge.hidden = true; });
+    if (ed.ta.value !== resetCode && !confirm(resetMessage)) return;
+    ed.set(resetCode);
+    results.replaceChildren();
+    out.replaceChildren();
+    passBadge.hidden = true;
+  });
 
   async function go2(withChecks) {
     const submitted = revision;
@@ -228,12 +238,17 @@ export function renderPythonLab(id, go) {
       stagger(results.children, { y: 12 });
       const all = !res.err && res.results.length > 0 && res.results.every((r) => r.ok);
       if (all) {
-        markPassed(lab.id);
-        const next = pythonLabs[index + 1];
+        if (!sample) markPassed(lab.id);
+        const passed = loadPassed();
+        passed.add(lab.id);
+        const next = pythonLabs.slice(index + 1).find(item => !passed.has(item.id))
+          ?? pythonLabs.find(item => !passed.has(item.id));
         passBadge.replaceChildren(
-          h("strong", {}, "Lab passed"),
-          h("span", {}, next ? `Next up: ${next.title}.` : "That's all five Python labs."),
-          h("a", { class: "btn btn-primary btn-sm", href: next ? `#python/${next.id}` : "#bits" }, next ? "Next lab" : "Try the binary lab"),
+          h("strong", {}, sample ? "Sample fixed" : "Lab passed"),
+          h("span", {}, sample ? "All checks passed. Your own lab progress is unchanged."
+            : next ? `Next up: ${next.title}.` : "All five Python labs passed."),
+          h("a", { class: "btn btn-primary btn-sm", href: sample ? "#teachers" : next ? `#python/${next.id}` : "#bits" },
+            sample ? "Back to sample class" : next ? "Next lab" : "Try the binary lab"),
         );
         passBadge.hidden = false;
         pop(passBadge);
@@ -246,9 +261,10 @@ export function renderPythonLab(id, go) {
   runBtn.addEventListener("click", () => go2(false));
   checkBtn.addEventListener("click", () => go2(true));
 
-  const already = loadPassed().has(lab.id);
+  const already = !sample && loadPassed().has(lab.id);
   const work = h("section", { class: "pane work", "aria-label": "Your task" },
-    h("div", { class: "task" }, h("p", { class: "eyebrow" }, "Your task", already ? h("span", { class: "chip chip-ok" }, "Passed") : null), h("p", {}, lab.task)),
+    h("div", { class: "task" }, h("p", { class: "eyebrow" }, sample ? sample.name + " · Sample work" : "Your task", already ? h("span", { class: "chip chip-ok" }, "Passed") : null), h("p", {}, lab.task)),
+    sample ? h("p", {}, "Select Check my code to see the feedback, then try a fix. Changes here are temporary.") : null,
     h("div", { class: "editor-head" }, h("span", { class: "file" }, "main.py"), status),
     ed.el,
     problem,
@@ -265,7 +281,8 @@ export function renderPythonLab(id, go) {
     "aria-label": "Choose Python lab",
     onchange: (e) => { location.hash = "python/" + e.target.value; },
   }, pythonLabs.map((item, i) => h("option", { value: item.id, selected: i === index }, i + 1 + ". " + item.title)));
-  lesson.querySelector(".eyebrow").after(picker);
+  if (!sample) lesson.querySelector(".eyebrow").after(picker);
+  else lesson.querySelector(".eyebrow").replaceChildren(h("a", { href: "#teachers" }, "Back to sample class"));
   lesson.querySelector("h1").after(jump(work, "Go to editor \u2193"));
   work.prepend(jump(lesson, "Back to lesson \u2191"));
   const view = h("div", { class: "split" }, lesson, work);
