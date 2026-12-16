@@ -33,6 +33,7 @@ a:hover,.link:hover,#contact a:hover { color:#ffd0c6 }
 #contact a { display:inline-flex; align-items:center; min-height:44px }
 #contact a { text-decoration:underline; text-underline-offset:5px }
 .link { margin-top:15px }
+.inline { color:var(--link); text-decoration:underline; text-underline-offset:4px; padding-block:13px }
 .link:after,.more a:after,.resources a:after { content:'→'; margin-left:10px; color:var(--link); transition:transform .18s }
 .link:hover:after,.more a:hover:after,.resources a:hover:after { transform:translateX(4px) }
 .note { font-size:.96rem; color:#b7bfd4 }

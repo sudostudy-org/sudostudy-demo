@@ -77,4 +77,9 @@ th,td{padding:12px 8px}
 
 #estimate .also{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
 #estimate .also input{flex:none;width:20px;min-height:20px;height:20px;margin:0;padding:0;accent-color:#ff837e;cursor:pointer}
-.inline{color:var(--link);text-decoration:underline;text-underline-offset:4px;padding-block:13px}
+.notice{padding:52px 0 30px}
+.notice .policy{max-width:860px}
+.notice .policy section:first-child{padding-top:0}
+.notice .policy section:last-child{border:0}
+@media(max-width:620px){.notice{padding-top:30px}}
+.fs-table :is(th,td):first-child{white-space:nowrap}
