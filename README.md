@@ -12,7 +12,7 @@
 
 | | |
 | --- | --- |
-| **Intro to Computer Science in Python** | A full course for any high school student. All seven units are built: programming foundations, Repair the Fleet (dictionaries, files, classes), computers and networks, web basics, algorithms, data and AI, and recursion and objects. Two optional units are built too: a cybersecurity module and an Arcade of small games. Each has auto-checked missions, a project with a rubric and a teacher guide. The demo opens the missions and labs to anyone with a Google account. |
+| **Intro to Computer Science in Python** | A full course for any high school student. All seven units are built: programming foundations, Repair the Fleet (dictionaries, files, classes), computers and networks, web basics, algorithms, data and AI, and recursion and objects. Two optional units are built too: a cybersecurity module and an Arcade of small games. Each has auto-checked missions, a project with a rubric and a teacher guide. The [signed-in demo](https://staging.sudostudy.org/#/demo) includes student activities and a fictional class. The old `/demo/` address only redirects there. |
 | **Code Missions and Code Studio** | Guided split-view missions checked by really running the student's code, plus a browser editor for Python, JavaScript and web pages. |
 | **Teacher portal** | Classes with join codes, assigning missions, labs or whole units, due dates, review work, a gradebook and a "who is struggling" signal. |
 | **Live Quiz** (planned) | A class quiz game the teacher hosts on the projector. Not in the classroom server yet. |
