@@ -50,7 +50,7 @@ function renderHome() {
     h("section", { class: "hero" },
       h("p", { class: "eyebrow" }, "Interactive demo"),
       h("h1", {}, "Try a lab", h("span", {}, ".")),
-      h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser. No account needed."),
+      h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser with no account. They’re a small sample of the full course."),
       h("div", { class: "row" },
         h("a", { class: "btn btn-primary", href }, !next ? "View a sample class" : count ? "Continue to next lab" : "Start the Python lab", h("span", { "aria-hidden":"true" }, "→")),
         next ? h("a", { class: "btn btn-ghost", href: "#teachers" }, "View a sample class") : null),

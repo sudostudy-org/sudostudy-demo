@@ -12,7 +12,7 @@
 
 | | |
 | --- | --- |
-| **Intro to Computer Science in Python** | A full course for any high school student. Units 1 to 3 are built; web basics and data and AI are planned. Each unit has short lessons, auto-checked missions, a project with a rubric and a teacher guide. |
+| **Intro to Computer Science in Python** | A full course for any high school student. All seven units are built: programming foundations, Repair the Fleet (dictionaries, files, classes), computers and networks, web basics, algorithms, data and AI, and recursion and objects. Two optional units are built too: a cybersecurity module and an Arcade of small games. Each has auto-checked missions, a project with a rubric and a teacher guide. The demo on this site is a small sample, not the full course. |
 | **Code Missions and Code Studio** | Guided split-view missions checked by really running the student's code, plus a browser editor for Python, JavaScript and web pages. |
 | **Teacher portal** | Classes with join codes, assigning missions, labs or whole units, due dates, review work, a gradebook and a "who is struggling" signal. |
 | **Live Quiz** (planned) | A class quiz game the teacher hosts on the projector. Not in the classroom server yet. |
@@ -43,10 +43,10 @@ Every page repeats the same header and footer, styled by `assets/site-nav.css`, 
 ## Roadmap
 
 - [x] Hands-on labs in a simulated terminal, challenges, spaced-repetition study tools
-- [x] Python course units 1 to 3 and the teacher portal, running in the browser
+- [x] Python course units 1 to 7, the cybersecurity module, the Arcade and the teacher portal
 - [ ] **Now:** classroom server (accounts, roles, grading on the server) and a privacy review
 - [ ] Hosted demo with made-up data, checked on a Chromebook, a phone and a screen reader
-- [ ] Spring 2027: classroom pilot, then web basics and data and AI units
+- [ ] Spring 2027: classroom pilot
 
 ## Content and sources
 
