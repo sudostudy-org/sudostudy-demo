@@ -346,3 +346,5 @@ body,.term .btn{font-family:Figtree,system-ui,sans-serif}
  .bit-val{font-size:26px}
 }
 .term-input::placeholder{color:var(--text-muted)}
+.stuck-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.stuck-link:hover{color:#ffd0c6}

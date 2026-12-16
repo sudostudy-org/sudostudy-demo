@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For schools: buying, privacy and security | SudoStudy</title>
   <meta name="description" content="How schools buy SudoStudy, how we handle student data, and what is in place now versus before the spring 2027 pilot.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SudoStudy">
   <meta property="og:title" content="For schools: buying, privacy and security | SudoStudy">
@@ -18,9 +18,9 @@
   <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/classroom-home.css?v=3">
+  <link rel="stylesheet" href="../assets/classroom-home.css?v=4">
   <link rel="stylesheet" href="../assets/sky.css?v=3">
-  <link rel="stylesheet" href="../assets/district.css?v=3">
+  <link rel="stylesheet" href="../assets/district.css?v=4">
   <link rel="stylesheet" href="../assets/site-nav.css?v=3">
 </head>
 <body>
@@ -35,7 +35,7 @@
         <a href="../for-teachers/">For teachers</a>
         <a href="../for-schools/" aria-current="page">For schools</a>
         <a href="../demo/">Demo</a>
-        <a href="../#contact">Contact</a>
+        <a href="#support">Contact</a>
       </nav>
       <div class="quick">
         <a class="mobile-home" href="../">Home</a>
@@ -78,7 +78,8 @@
             <label>Total students<input name="students" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
             <label>Total teachers<input name="teachers" inputmode="numeric" required pattern="[1-9][0-9]{0,6}" maxlength="7" title="Enter a whole number greater than zero" aria-describedby="counts"></label>
             <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
-            <p class="fine">We receive this by email, sent through Google and Resend. Please leave out student names and personal details. This won’t add you to the waitlist.</p>
+            <p class="fine">We receive this by email, sent through Google and Resend. Please leave out student names and personal details.</p>
+            <label class="also"><input type="checkbox" id="also-waitlist"> Also add me to the waitlist for pilot updates (sent through Google Forms)</label>
             <div class="submit-row"><button class="btn" type="submit">Send request →</button></div>
             <p role="status"></p>
           </form>
@@ -175,12 +176,14 @@
       <div class="foot-top">
         <a class="mark" href="../" aria-label="SudoStudy home"><img src="../assets/logo-transparent.png" alt="SudoStudy" width="141" height="30"></a>
         <nav class="foot-links" aria-label="Footer">
+          <a href="../">Home</a>
           <a href="../for-students/">For students</a>
           <a href="../for-teachers/">For teachers</a>
           <a href="../for-schools/">For schools</a>
           <a href="../demo/">Demo</a>
+          <a href="https://staging.sudostudy.org/" aria-label="Sign in to the staging classroom">Sign in</a>
           <a href="../#join">Join the waitlist</a>
-          <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
+          <a href="#support">Contact</a>
         </nav>
       </div>
       <div class="foot-legal">
@@ -191,6 +194,7 @@
     </div>
   </footer>
   <script src="../assets/site-nav.js?v=3"></script>
-  <script src="../assets/district.js?v=4"></script>
+  <script src="../assets/waitlist-config.js?v=2"></script>
+  <script src="../assets/district.js?v=5"></script>
 </body>
 </html>
