@@ -21,11 +21,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc
 .site .mark img{display:block;width:141px;height:auto}
 .site a:hover,.site #navigation [aria-current],.site .mobile-home[aria-current]{color:#ffafa4}
 .site #navigation [aria-current]{box-shadow:inset 0 -2px #ff746d}
-.site .signin,.site .estimate,.site .wait{padding:0 16px;border:1px solid #47516b;border-radius:10px;font-weight:700}
+.site .signin,.site .estimate{padding:0 16px;border:1px solid #47516b;border-radius:10px;font-weight:700}
 .site .signin:hover,.site .estimate:hover{background:#1c2942}
 .site .menu-estimate{display:none}
-.site .wait{background:#c52b3c;border-color:transparent;color:white}
-.site .wait:hover{background:#d42b3f;color:white}
 .site .mobile-home{display:none}
 .site #menu{padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
 .site #menu:hover{background:#1c2942}
@@ -45,7 +43,7 @@ html:has(.sub){scroll-padding-top:calc(var(--mast) + 66px)}
 @media(min-width:1201px) and (max-width:1360px){
 .site #navigation{gap:15px;font-size:.9375rem}
 .site .quick{gap:8px}
-.site .signin,.site .estimate,.site .wait{padding:0 12px;font-size:.9375rem}
+.site .signin,.site .estimate{padding:0 12px;font-size:.9375rem}
 }
 @media(max-width:1200px){
 :root{--mast:60px}
@@ -75,7 +73,7 @@ html:has(.sub){scroll-padding-top:calc(var(--mast) + 66px)}
 html:has(.sub){scroll-padding-top:64px}
 }
 @media(max-height:480px){:root{--mast:52px}}
-/* No room beside Sign in and Waitlist, so it leads the menu instead. */
+/* Phones keep the bar to Home, Sign in and the menu, so this leads the menu instead. */
 @media(max-width:700px){
 .site .quick .estimate{display:none}
 .site #navigation .menu-estimate{display:inline-flex}
@@ -86,12 +84,8 @@ html:has(.sub){scroll-padding-top:64px}
 .site .mark img{width:clamp(80px,27vw,118px)}
 .site .quick{gap:0}
 .site .mobile-home,.site .signin{padding:0 clamp(4px,1.9vw,9px);font-size:.9375rem}
-.site .wait{padding:0 clamp(9px,3vw,13px);margin-left:clamp(2px,1vw,6px);font-size:.9375rem;min-height:40px;position:relative}
-.site .wait::after{content:"";position:absolute;inset:-3px 0} /* keeps a 44px tap area */
-.site .wait .join-verb{display:none}
-.site .wait{text-transform:capitalize}
 }
-@media(max-width:350px){.site .mast{width:94%;gap:2px}.site .mark img{width:78px}.site .mobile-home,.site .signin,.site .wait{font-size:.875rem}.site .mobile-home,.site .signin{padding:0 5px}.site .wait{margin-left:3px;padding:0 9px}}
+@media(max-width:350px){.site .mast{width:94%;gap:2px}.site .mark img{width:78px}.site .mobile-home,.site .signin{font-size:.875rem}.site .mobile-home,.site .signin{padding:0 5px}}
 
 /* ---------- footer ---------- */
 .site-foot{background:#0b101e;border-top:1px solid #293249;color:#a7b2ca;font:400 1rem/1.55 Figtree,"Figtree Fallback",system-ui,sans-serif;padding:30px 0}
