@@ -63,8 +63,9 @@ export function renderBits() {
   question.append(form, feedback);
 
   const buttons = PLACES.map((place, i) => {
-    const b = h("button", { class: "bit", type: "button", "aria-pressed": "false", "aria-label": `${place}s bit` },
-      h("span", { class: "bit-val" }, "0"), h("span", { class: "bit-place" }, String(place)));
+    // Named by its place value, the number people see. On or off comes from aria-pressed.
+    const b = h("button", { class: "bit", type: "button", "aria-pressed": "false" },
+      h("span", { class: "bit-val", "aria-hidden": "true" }, "0"), h("span", { class: "bit-place" }, String(place)));
     b.addEventListener("click", () => {
       bits[i] ^= 1;
       update();
@@ -110,7 +111,7 @@ export function renderBits() {
       h("p", {}, "Each bit has a place value, and each place is double the one to its right: 1, 2, 4, 8 and so on up to 128. To read a binary number, add up the places whose bit is 1. 00000101 is 4 + 1 = 5."),
       h("p", {}, "Flip the bits to make each target number. Start with the biggest place that still fits, then fill in the rest."),
       h("div", { class: "bits-board" },
-        h("div", { class: "bits-row" }, buttons),
+        h("div", { class: "bits-row", role: "group", "aria-label": "Bits" }, buttons),
         h("div", { class: "bits-read" }, h("span", { class: "label" }, "Total"), total),
         sum,
       ),

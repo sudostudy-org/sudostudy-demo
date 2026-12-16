@@ -1,8 +1,8 @@
 // Demo shell: a hash router (#home, #python/<id>, #bits, #terminal, #teachers) and the home and teacher views.
 import { h, loadPassed, resetProgress, stagger, enter, grow, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
-import { renderPythonLab } from "./python-view.js?v=6";
-import { renderBits } from "./bits.js?v=3";
+import { renderPythonLab } from "./python-view.js?v=7";
+import { renderBits } from "./bits.js?v=4";
 import { renderTerminal } from "./terminal-view.js?v=2";
 
 const view = document.getElementById("view");
@@ -50,7 +50,7 @@ function renderHome() {
     h("section", { class: "hero" },
       h("p", { class: "eyebrow" }, "Interactive demo"),
       h("h1", {}, "Try a lab", h("span", {}, ".")),
-      h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser. No account needed."),
+      h("p", { class: "lead" }, "Write Python, build a binary number or solve a file permissions puzzle. All seven labs run in your browser with no account. They’re a small sample of the full course."),
       h("div", { class: "row" },
         h("a", { class: "btn btn-primary", href }, !next ? "View a sample class" : count ? "Continue to next lab" : "Start the Python lab", h("span", { "aria-hidden":"true" }, "→")),
         next ? h("a", { class: "btn btn-ghost", href: "#teachers" }, "View a sample class") : null),
@@ -112,7 +112,7 @@ function renderTeachers() {
     ["Assign by unit", "Pick a unit or a single lab for a class and set when it opens and when it's due."],
     ["See who is stuck", "Every task is checked automatically, so you see who passed, how many tries others have taken, and which check they keep failing."],
     ["Grade with the key beside you", "Open turned-in work next to the answer key and the checks it passed."],
-    ["Run a live class quiz", "Put questions on the projector and run a quick, game-style quiz with the whole class."],
+    ["Run a live class quiz", "Put questions on the projector and run a quick, game-style quiz with the whole class.", true],
   ];
   const page = h("div", { class: "single teachers" },
     h("section", { class: "pane" },
@@ -121,10 +121,10 @@ function renderTeachers() {
       h("p", { class: "lead" }, "These six students are fictional. Open a mistake to see the code, check it and try a fix. Start with Student E to see why one passing score gets marked wrong."),
       table, roster,
       h("h2", {}, "Classroom tools"),
-      h("div", { class: "points" }, points.map(([t, d]) => h("div", { class: "point" }, h("h3", {}, t), h("p", {}, d)))),
+      h("div", { class: "points" }, points.map(([t, d, planned]) => h("div", { class: "point" }, h("h3", {}, t, planned ? h("span", { class: "chip" }, "Planned") : null), h("p", {}, d)))),
       h("div", { class: "cta" },
         h("h2", {}, "Interested in the spring 2027 pilot?"),
-        h("p", {}, "We’re planning a small pilot with Illinois high schools. Review pricing and privacy with your district."),
+        h("p", {}, "We’re planning a small pilot with Illinois high schools. Get an estimate and review privacy with your district."),
         h("div", { class:"row" }, h("a", { class:"btn btn-primary", href:"../for-schools/" }, "For schools"), h("a", { class: "btn btn-ghost", href: "../#join" }, "Join the waitlist")),
       ),
     ),

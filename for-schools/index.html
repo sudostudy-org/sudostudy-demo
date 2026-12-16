@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For schools: buying, privacy and security | SudoStudy</title>
   <meta name="description" content="How schools buy SudoStudy, how we handle student data, and what is in place now versus before the spring 2027 pilot.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SudoStudy">
   <meta property="og:title" content="For schools: buying, privacy and security | SudoStudy">
@@ -18,10 +18,11 @@
   <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/classroom-home.css?v=5">
-  <link rel="stylesheet" href="../assets/sky.css?v=4">
-  <link rel="stylesheet" href="../assets/district.css?v=6">
-  <link rel="stylesheet" href="../assets/site-nav.css?v=3">
+  <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/classroom-home.css?v=7">
+  <link rel="stylesheet" href="../assets/sky.css?v=6">
+  <link rel="stylesheet" href="../assets/district.css?v=7">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=4">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -46,6 +47,7 @@
       </div>
     </div>
   </header>
+  <script src="../assets/site-nav.js?v=3"></script>
   <main id="content">
     <section class="district-intro">
       <div class="container">
@@ -56,7 +58,7 @@
       </div>
     </section>
     <div class="container guide">
-      <nav class="toc" aria-label="On this page"><details open>
+      <nav class="toc" aria-label="On this page"><details>
         <summary>On this page</summary>
         <a href="#status">Pilot overview</a><a href="#buying">Get an estimate</a><a href="#privacy">Student privacy</a><a href="#security">Security</a><a href="#accessibility">Accessibility</a><a href="#providers">Service providers</a><a href="#support">Contact</a><a href="#documents">Agreements</a>
       </details></nav>
@@ -71,7 +73,7 @@
         <section id="buying" class="fs-section">
           <h2>Get an estimate</h2>
           <p>About how many students and teachers will use SudoStudy next semester? We’ll email you a pricing estimate for your school or district.</p>
-          <form id="estimate" hidden aria-label="School estimate">
+          <form id="estimate" aria-label="School estimate">
             <label>School or district<input name="school" autocomplete="organization" required maxlength="140" pattern=".*\S.*"></label>
             <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+[.].+"></label>
             <p id="counts">Estimate totals across <strong>all computer science classes</strong>. Count each person once, even if they take or teach multiple classes.</p>
@@ -80,7 +82,7 @@
             <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
             <p class="fine">We receive this by email, sent through Google and Resend. Please leave out student names and personal details. <a class="inline" href="../privacy/">Privacy notice</a></p>
             <label class="also"><input type="checkbox" id="also-waitlist"> Also add me to the waitlist for pilot updates (sent through Google Forms)</label>
-            <div class="submit-row"><button class="btn" type="submit">Send request →</button></div>
+            <div class="submit-row"><button class="btn" type="submit" disabled>Send request →</button></div>
             <p role="status"></p>
           </form>
           <noscript><p class="mail">To get an estimate, email your school name and both totals to <a href="mailto:team@sudostudy.org?subject=School%20pricing%20estimate">team@sudostudy.org</a>.</p></noscript>
@@ -194,8 +196,7 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/site-nav.js?v=3"></script>
-  <script src="../assets/waitlist-config.js?v=2"></script>
-  <script src="../assets/district.js?v=5"></script>
+  <script src="../assets/waitlist-config.js?v=3"></script>
+  <script src="../assets/district.js?v=7"></script>
 </body>
 </html>

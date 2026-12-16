@@ -1,12 +1,20 @@
-// Where waitlist signups go: a Google Form's "formResponse" address and the entry id of its email field.
+// Both forms go to one Google Apps Script web app (backend/estimate.gs).
+// Used by the waitlist forms (landing.js) and the estimate form (district.js).
 window.WAITLIST = {
-  FORM_ID: "1FAIpQLSfdGWnoWDNQYhyOGg4jcG-EM7YsdCuMtU2DAj6yagsD96ZMzg",
-  EMAIL_ENTRY: "entry.1222571792",
-  // Used by the waitlist forms (landing.js) and the estimate form's checkbox (district.js).
-  // no-cors: Google doesn't send CORS headers, so we can't read the reply; a resolved fetch means it was sent.
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbz3qIYtHwC5agVX5chF0x1aXM-vse8usj3WNku9nOceS5vVN7BTMuaR67rk8-9fDs7B-Q/exec",
+  // Resolves { ok: true } only when the script confirms the signup was saved. Anything else is { ok: false }.
   join: function (email) {
-    var body = new URLSearchParams();
-    body.set(this.EMAIL_ENTRY, email);
-    return fetch("https://docs.google.com/forms/d/e/" + this.FORM_ID + "/formResponse", { method: "POST", mode: "no-cors", credentials: "omit", body: body, signal: AbortSignal.timeout(15000) });
+    var endpoint = this.ENDPOINT;
+    return Promise.resolve().then(function () {
+      return fetch(endpoint, {
+        method: "POST",
+        body: new URLSearchParams({ form: "waitlist", email: email }),
+        credentials: "omit",
+        signal: AbortSignal.timeout(30000)
+      });
+    })
+      .then(function (reply) { return reply.json(); })
+      .then(function (result) { return { ok: result.ok === true, reason: result.reason }; })
+      .catch(function () { return { ok: false }; });
   }
 };

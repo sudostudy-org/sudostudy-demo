@@ -1,5 +1,6 @@
-// Waiting-list form + scroll reveal. Signups go to a Google Form (free, no server of ours).
+// Waiting-list form + scroll reveal. It says you're on the list only when the signup was saved (waitlist-config.js).
 (function () {
+  var BAD_EMAIL = "That email address doesn't look right. Use a format like you@school.org.";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelectorAll("form[data-waitlist]").forEach(function (form) {
@@ -18,13 +19,25 @@
       var email = field.value.trim();
       if (form.elements.company.value) return say("You're on the list. We'll email you when SudoStudy opens to schools.", "ok"); // honeypot: silently drop bots
       if (!email) return reject("Enter your work email to join the waitlist.");
-      if (!EMAIL_RE.test(email) || email.length > 254) return reject("That email address doesn't look right. Use a format like you@school.org.");
+      if (!EMAIL_RE.test(email) || email.length > 254) return reject(BAD_EMAIL);
       field.removeAttribute("aria-invalid");
       var btn = form.querySelector("button"); btn.disabled = true; say("Joining…");
-      window.WAITLIST.join(email)
-        .then(function () { form.reset(); say("You're on the list. We'll email you when SudoStudy opens to schools.", "ok"); })
-        .catch(function () { say("Something went wrong. Please try again in a moment.", "err"); })
-        .then(function () { btn.disabled = false; });
+      window.WAITLIST.join(email).then(function (result) {
+        btn.disabled = false;
+        if (result.ok) {
+          form.reset();
+          say("You're on the list. We'll email you when SudoStudy opens to schools.", "ok");
+        } else if (result.reason === "invalid") {
+          reject(BAD_EMAIL);
+        } else {
+          say("We couldn't confirm your signup. Please try again, or email ", "err");
+          var mail = document.createElement("a");
+          mail.className = "inline";
+          mail.href = "mailto:team@sudostudy.org?subject=Join%20the%20waitlist";
+          mail.textContent = "team@sudostudy.org";
+          msg.append(mail, " and we'll add you.");
+        }
+      });
     });
   });
 

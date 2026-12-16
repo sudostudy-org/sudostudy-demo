@@ -10,7 +10,7 @@
   padding: 0;
   border: 0;
   background: var(--night);
-  font-family: Figtree, system-ui, sans-serif;
+  font-family: Figtree, "Figtree Fallback", system-ui, sans-serif;
 }
 .hero .container { width: 88%; max-width: 1200px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
@@ -154,17 +154,19 @@ html { scrollbar-gutter: stable; }
   }
 }
 @media (max-width: 720px) {
-  /* Phones: the text gets a set amount of room and the sun sits right under it. The band is one
-     whole picture tall, with the dark treetops cropped off the bottom. */
+  /* Phones: the text gets a set amount of room, and the sunset is lifted up behind its last lines so
+     the top of the page stays short. The band is one whole picture tall, with the dark treetops
+     cropped off the bottom. */
   :root {
     --sun-x: 86%;
     --band: calc(max(100vw, 600px) * 340 / 720);
     --text: 25rem;
+    --lift: 3rem;
     --shade: linear-gradient(#0b101e, transparent 38%);
   }
   .hero,
   .district-intro {
-    min-height: calc(var(--text) + var(--band) / 2);
+    min-height: calc(var(--text) + var(--band) / 2 - var(--lift));
   }
   .sky,
   .hero:before,
@@ -174,7 +176,19 @@ html { scrollbar-gutter: stable; }
   }
   .hero .container,
   .district-intro {
-    padding: 28px 0 calc(var(--band) / 2);
+    padding: 28px 0 calc(var(--band) / 2 - var(--lift));
+  }
+  /* These can land on the bright part of the sky. */
+  .district-intro .links a:not(.btn),
+  .aud .district-intro .fine {
+    color: #fff;
+    text-shadow: 0 1px 4px #0b101e;
+  }
+  .aud .district-intro .fine {
+    margin-top: 6px;
+  }
+  .hero .secondary {
+    background: #111729e6;
   }
   .hero h1 {
     font-size: clamp(2.4rem, 12vw, 4.4rem);
@@ -205,5 +219,6 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 339px) {
   :root {
     --text: 29.25rem;
+    --lift: 1.75rem;
   }
 }

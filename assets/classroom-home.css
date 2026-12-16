@@ -1,7 +1,7 @@
 * { box-sizing:border-box }
 [hidden],.hp { display:none !important }
 html { color-scheme:dark; background:#0b101e }
-body { margin:0; font: 1.125rem/1.55 Figtree,system-ui,sans-serif; color:#c5cde1 }
+body { margin:0; font: 1.125rem/1.55 Figtree,"Figtree Fallback",system-ui,sans-serif; color:#c5cde1 }
 h1,h2,h3,p,pre,ol { margin:0 }
 h1,h2,h3,.btn { color:#fafaff }
 h2 { font-size:clamp(2rem,3.5vw,3.2rem); letter-spacing:-.035em; line-height:1.08; margin-bottom:20px; text-wrap:balance }
@@ -45,7 +45,7 @@ pre { padding:24px 6% 14px; white-space:pre-wrap }
 b { color:#ffad85 }
 em { color:#bca7ff; font-style:normal }
 i,output { color:#8ae7cb; font-style:normal }
-.controls { display:flex; align-items:center; gap:18px; padding:0 6% 16px; font-size:.94rem }
+.controls { display:flex; align-items:center; gap:18px; padding:0 6% 16px; font-size:1rem }
 input[type=range] { width:100%; min-width:60px; flex:1; height:44px; cursor:pointer; accent-color:#ff837e }
 .more { display:grid; grid-template-columns:1fr 1fr; gap:5%; padding-bottom:74px }
 .more a,.resources a { display:flex; align-items:center; gap:20px; border-top:1px solid #323c55; padding:22px 4px; font-size:1.02rem }
@@ -56,6 +56,14 @@ ol { padding:0; counter-reset:step; list-style:none }
 li { position:relative; padding-left:52px; font-size:1.05rem }
 li+li { margin-top:24px }
 li:before { position:absolute; left:0; top:3px; counter-increment:step; content:'0' counter(step); font-size:1rem }
+/* The course: units in two columns that read down, then across. */
+.course { padding-block:clamp(10px,1.5vw,20px) clamp(54px,6vw,92px) }
+.course .intro { max-width:60ch }
+.course ol { display:grid; grid:repeat(4,auto) / auto-flow minmax(0,1fr); column-gap:9%; margin-top:30px }
+.course li { margin:0; padding-block:17px; border-top:1px solid #323c55 }
+.course li:before { top:20px }
+.course .extra:before { content:'+' }
+.course .note { margin-top:10px }
 .resources a { padding-block:14px; font-size:1.125rem; font-weight:650 }
 .resources a:last-child { border-bottom:1px solid #323c55 }
 #join { text-align:center; padding:70px 0; background:radial-gradient(ellipse at 50% 120%,#532939,transparent 72%),#121a2d }
@@ -74,6 +82,7 @@ input[aria-invalid=true] { border-color:#ffbfae; box-shadow:0 0 0 1px #ffbfae }
 }
 @media(max-width:720px) {
   .split,.more { grid-template-columns:1fr }
+  .course ol { display:block }
   .more { gap:0; padding-bottom:38px }
   .fields { flex-direction:column }
   input[type=email] { flex:auto }
