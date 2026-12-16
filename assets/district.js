@@ -1,5 +1,4 @@
 // The form goes to a Google Apps Script (backend/estimate.gs), which emails it to team@sudostudy.org through Resend.
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3qIYtHwC5agVX5chF0x1aXM-vse8usj3WNku9nOceS5vVN7BTMuaR67rk8-9fDs7B-Q/exec';
 const form = document.getElementById('estimate');
 const status = form.querySelector('[role=status]');
 const send = form.querySelector('[type=submit]');
@@ -23,16 +22,16 @@ form.addEventListener('submit', async event => {
   say('Sending…');
   let result = {};
   try {
-    const reply = await fetch(ENDPOINT, { method: 'POST', body: request, credentials: 'omit', signal: AbortSignal.timeout(30000) });
+    const reply = await fetch(window.WAITLIST.ENDPOINT, { method: 'POST', body: request, credentials: 'omit', signal: AbortSignal.timeout(30000) });
     result = await reply.json();
   } catch { /* handled as not sent */ }
   if (result.ok) {
     const email = request.get('email').trim();
     let waitlist = '';
     if (alsoWaitlist.checked && !request.get('company')) {
-      waitlist = await window.WAITLIST.join(email).then(
-        () => ' You’re on the waitlist too.',
-        () => ' We couldn’t add you to the waitlist. You can join it from the link at the top of the page.');
+      const joined = await window.WAITLIST.join(email);
+      waitlist = joined.ok ? ' You’re on the waitlist too.'
+        : ' We couldn’t confirm your waitlist signup. Please try it again from the link at the top of the page, or email team@sudostudy.org.';
     }
     form.reset();
     id = crypto.randomUUID();

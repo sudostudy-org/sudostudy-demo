@@ -34,7 +34,7 @@ From the cybersecurity labs and the study tools in the demo.
 
 ## The website
 
-sudostudy.org is plain HTML, CSS and JavaScript with no build step. Waitlist signups go to a Google Form. Estimate requests go to a Google Apps Script web app (`backend/estimate.gs` is a copy of its code), which emails team@sudostudy.org through Resend. Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
+sudostudy.org is plain HTML, CSS and JavaScript with no build step. Both forms go to one Google Apps Script web app (`backend/estimate.gs` is a copy of its code). It enters waitlist signups in a Google Form, whose own script sends the welcome email and the team alert, and it emails estimate requests to team@sudostudy.org through Resend. The site says a signup worked only when the script confirms it was saved. Changing `backend/estimate.gs` here does nothing until it is pasted into Apps Script and published as a new version. Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
 
 Every page repeats the same header and footer, styled by `assets/site-nav.css`, which also holds the shared brand colors. Change them in all six `index.html` files and `404.html` together, and raise the `?v=` number on any CSS or JavaScript file you edit. GitHub Pages shows `404.html` for any address that doesn't exist, at any depth, so its links start with `/`.
 
