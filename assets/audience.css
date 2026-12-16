@@ -44,3 +44,11 @@
 .aud .aside p+.btn{margin-top:14px}
 .aud #join{padding:70px 0}
 @media(max-width:720px){.aud #join{padding:50px 0}}
+
+/* The full course on For teachers */
+#course .intro{max-width:68ch;margin-bottom:30px}
+#course .project{display:block;margin-top:4px;color:#e3eaff}
+#course .project b{color:#ffbd9b;font-weight:700}
+#course .optional{border-top:1px solid #354259;padding:30px 0 16px;margin:0;font-size:1.4rem}
+#course .fine{border-top:1px solid #354259;margin:0;padding-top:24px;max-width:none}
+@media(max-width:820px){#course .intro,#course .fine{grid-column:auto}}
