@@ -27,14 +27,13 @@ h1 span{color:var(--dot)}
 #estimate label{min-width:0}
 #estimate input{display:block;margin-top:5px;background:#0b101e;border:1px solid #8491ae;color:white;width:100%;padding:9px 12px;border-radius:10px}
 .fs-terms,dd,.fs-list{margin:0;padding:0}
-.fs-group{display:grid;grid-template-columns:165px 1fr;gap:20px;align-items:start}
-.fs-group+.fs-group{border-top:1px solid #263047}
 .fs-list li{padding:17px 0;margin:0;font-size:inherit}
 .fs-terms>div{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:17px 0;margin:0;align-items:start}
 .fs-terms>div+div,.fs-list li+li,.fs-table tr{border-top:1px solid #263047}
+.fs-list{list-style:none}
 .fs-list li:before{content:none}
-.fs-tag{justify-self:start;font-size:.875rem;line-height:1.5;font-weight:650;padding:2px 9px;border-radius:6px;color:#82ddc1;background:#103032;margin:18px 0 0}
-.fs-pilot{color:#ffca95;background:#37271f}
+.fs-list li:first-child{padding-top:0}
+.fs-list li:last-child{padding-bottom:0}
 .fs-table{width:100%;margin-top:20px;border-collapse:collapse;text-align:left}
 th,td{padding:12px 8px}
 @media(max-width:1000px){
@@ -55,8 +54,8 @@ th,td{padding:12px 8px}
 .links{gap:4px 14px}
 .links .btn{padding-inline:14px}
 .links a:not(.btn){font-size:.9375rem}
-.timeline,.fs-terms>div,.fs-group{grid-template-columns:1fr;gap:7px}
-.fs-group{gap:0}.fs-list li{padding:13px 0}.fs-terms>div{padding:14px 0}
+.timeline,.fs-terms>div{grid-template-columns:1fr;gap:7px}
+.fs-list li{padding:13px 0}.fs-terms>div{padding:14px 0}
 .timeline{gap:18px}
 #estimate{gap:14px;padding:16px}
 .policy section{padding:26px 0}
