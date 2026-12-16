@@ -1,7 +1,7 @@
 // Demo shell: a hash router (#home, #python/<id>, #bits, #terminal, #teachers) and the home and teacher views.
 import { h, loadPassed, resetProgress, stagger, enter, grow, revealOnScroll } from "./ui.js";
 import { pythonLabs } from "./labs.js";
-import { renderPythonLab } from "./python-view.js?v=5";
+import { renderPythonLab } from "./python-view.js?v=6";
 import { renderBits } from "./bits.js?v=3";
 import { renderTerminal } from "./terminal-view.js?v=2";
 
@@ -74,6 +74,13 @@ function renderHome() {
   return page;
 }
 
+// Only these fictional, intentionally incorrect submissions can open in review mode.
+const samples = new Map([
+  ["conditionals", { name: "Student E", code: 'score = 72\nif score > 60:\n    print("Pass")\nelse:\n    print("Try again")' }],
+  ["loops", { name: "Student C", code: 'for i in range(1, 10):\n    print(7, "x", i, "=", 7 * i)' }],
+  ["functions", { name: "Student B", code: 'def to_fahrenheit(c):\n    print(c * 9 / 5 + 32)\n\nprint(to_fahrenheit(100))' }],
+]);
+
 function renderTeachers() {
   const labs = ["Python 1", "Python 2", "Python 3", "Python 4", "Python 5", "Binary", "Terminal"];
   // Made-up sample students; P = passed, a number = attempts so far on a lab not yet passed.
@@ -86,7 +93,7 @@ function renderTeachers() {
     ["Student F", ["P", "P", "P", "P", "P", "P", 2], ""],
   ];
   // Opens the lab the student is stuck in, so a teacher can see what the student sees.
-  const stuckLink = (stuck, lab) => h("a", { class: "stuck-link", href: "#python/" + lab }, stuck);
+  const stuckLink = (stuck, lab) => h("a", { class: "stuck-link", href: "#python/" + lab + "/sample" }, stuck);
   const cell = (v) => v === "P" ? h("td", { class: "t-pass" }, "Passed") : v === "" ? h("td", { class: "t-none" }, "Not started") : h("td", { class: "t-try" }, v === 1 ? "1 try" : `${v} tries`);
   const table = h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Sample class progress" }, h("table", { class: "class-table" },
     h("caption", {}, "Sample class, made-up students"),
@@ -111,7 +118,7 @@ function renderTeachers() {
     h("section", { class: "pane" },
       h("p", { class: "eyebrow" }, "Sample class"),
       h("h1", {}, "Class progress"),
-      h("p", { class: "lead" }, "This sample shows which labs students passed, how many tries they made and where they need help. Select what a student is stuck on to try that lab yourself."),
+      h("p", { class: "lead" }, "These six students are fictional. Open a mistake to see the code, check it and try a fix. Start with Student E to see why one passing score gets marked wrong."),
       table, roster,
       h("h2", {}, "Classroom tools"),
       h("div", { class: "points" }, points.map(([t, d]) => h("div", { class: "point" }, h("h3", {}, t), h("p", {}, d)))),
@@ -132,10 +139,10 @@ function renderTeachers() {
 function route() {
   const wasOpen = !!current;
   const hash = location.hash.replace(/^#\/?/, "") || "home";
-  const [name, arg] = hash.split("/");
+  const [name, arg, mode] = hash.split("/");
   current?.cleanup?.();
   let next = null;
-  if (name === "python") next = renderPythonLab(arg);
+  if (name === "python") next = renderPythonLab(arg, mode === "sample" ? samples.get(arg) : null);
   else if (name === "bits") next = renderBits();
   else if (name === "terminal") next = renderTerminal();
   else if (name === "teachers") next = renderTeachers();
