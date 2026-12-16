@@ -2,7 +2,7 @@
 import { h, markPassed, loadPassed, stagger, pop, shake, enter } from "./ui.js";
 import { jump } from "./jump.js";
 import { pythonLabs, errorHelp } from "./labs.js";
-import { runPython, warmUp, onStatus } from "./python.js";
+import { runPython, warmUp, onStatus } from "./python.js?v=2";
 
 function codeBlock(code) {
   return h("pre", { class: "code" }, h("code", {}, code));
@@ -12,9 +12,25 @@ function outputBox() {
   return h("pre", { class: "out", "aria-live": "polite" });
 }
 
-function showResult(box, res) {
+/** Shown when Python can't load. `again` runs when the student presses Try again. */
+function loadError(again) {
+  const btn = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, "Try again");
+  btn.addEventListener("click", again);
+  return h("div", { class: "load-error" },
+    h("strong", {}, "Python didn't load"),
+    h("p", {}, "The connection may have dropped, or a school web filter may be blocking it. Check your Wi-Fi and try again. If it keeps happening, tell your teacher that Python may be blocked on sudostudy.org."),
+    btn);
+}
+
+function showResult(box, res, name) {
   box.replaceChildren();
-  if (res.out) box.append(h("span", {}, res.out));
+  if (res.out) {
+    const text = h("span", { class: "out-text", role: "group", "aria-label": name }, res.out);
+    box.append(text);
+    // Long output scrolls inside its box, so the keyboard needs a way in.
+    if (text.scrollHeight > text.clientHeight) text.tabIndex = 0;
+  }
+  if (res.cut) box.append(h("span", { class: "out-cut" }, "Output stopped here. Your code printed more than this page can show."));
   if (res.err) {
     const where = res.err.line ? `Line ${res.err.line}: ` : "";
     box.append(h("span", { class: "out-err" }, `${where}${res.err.type === "TimeLimit" ? "" : res.err.type + ": "}${res.err.msg}`));
@@ -24,22 +40,44 @@ function showResult(box, res) {
   if (!res.out && !res.err) box.append(h("span", { class: "out-dim" }, "(Your code ran but printed nothing.)"));
 }
 
+/**
+ * Locks the buttons while `work` runs and always gives them back, with their labels and the keyboard focus.
+ * The pressed button says "Loading Python..." until Python is there, then `busy`.
+ */
+async function locked(pressed, buttons, busy, work) {
+  const label = pressed.textContent;
+  const focused = document.activeElement === pressed;
+  buttons.forEach((b) => { b.disabled = true; });
+  const stop = onStatus((s) => { pressed.textContent = s === "ready" ? busy : "Loading Python..."; });
+  try {
+    return await work();
+  } finally {
+    stop();
+    pressed.textContent = label;
+    buttons.forEach((b) => { b.disabled = false; });
+    if (focused && (document.activeElement === document.body || document.activeElement === pressed)) pressed.focus({ preventScroll: true });
+  }
+}
+
 /** A small runnable code sample: the output comes from really running it. */
 function runnable(code, label) {
   const out = outputBox();
   out.hidden = true;
+  const problem = h("div", { role: "status" });
   const btn = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, label);
-  btn.addEventListener("click", async () => {
-    btn.disabled = true;
-    btn.textContent = "Running...";
-    const res = await runPython(code);
-    out.hidden = false;
-    showResult(out, res);
+  async function run() {
+    btn.focus({ preventScroll: true }); // Try again is about to go away
+    problem.replaceChildren();
+    const res = await locked(btn, [btn], "Running...", () => runPython(code));
+    out.hidden = !!res.loadFailed;
+    if (res.loadFailed) return problem.replaceChildren(loadError(run));
+    showResult(out, res, label + " output");
     enter(out);
-    btn.disabled = false;
-    btn.textContent = label;
-  });
-  return h("div", { class: "runnable" }, codeBlock(code), h("div", { class: "row" }, btn), out);
+  }
+  btn.addEventListener("click", run);
+  // If Python loads some other way, the old problem is no longer true.
+  const stop = onStatus((s) => { if (s === "ready") problem.replaceChildren(); });
+  return { el: h("div", { class: "runnable" }, codeBlock(code), h("div", { class: "row" }, btn), problem, out), stop };
 }
 
 /** A textarea editor with line numbers, Tab indenting and auto-indent after a colon. Esc then Tab leaves it. */
@@ -90,32 +128,45 @@ export function renderPythonLab(id, go) {
   const index = pythonLabs.findIndex((l) => l.id === id);
   const lab = pythonLabs[index];
   if (!lab) return null;
-  warmUp().catch(() => {});
+  warmUp();
   const draftKey = `sudostudy.demo.code.${lab.id}.v1`;
   let saved = null;
   try { saved = localStorage.getItem(draftKey); } catch { /* ignore */ }
 
   // ----- left: lesson -----
   const notes = h("dl", { class: "notes" }, lab.example.notes.map(([line, note]) => [h("dt", {}, h("code", {}, line.trim())), h("dd", {}, note)]));
+  const example = runnable(lab.example.code, "Run example");
+  const mistake = runnable(lab.mistake.code, "Run the mistake");
   const lesson = h("section", { class: "pane lesson", "aria-label": "Lesson" },
     h("p", { class: "eyebrow" }, `Python lab ${index + 1} of ${pythonLabs.length}`),
     h("h1", {}, lab.title),
     h("p", { class: "lead" }, lab.topic),
     lab.lesson.map((p) => h("p", {}, p)),
     h("h2", {}, "Worked example"),
-    runnable(lab.example.code, "Run example"),
+    example.el,
     h("h3", {}, "What each line does"),
     notes,
     h("h2", {}, "Common mistake"),
-    runnable(lab.mistake.code, "Run the mistake"),
+    mistake.el,
     h("p", { class: "why" }, lab.mistake.why),
   );
 
   // ----- right: task, editor, checks -----
   const status = h("span", { class: "py-status" });
+  const problem = h("div", { role: "status" });
   const stop = onStatus((s) => {
-    status.textContent = s === "loading" ? "Loading Python (first time only)..." : s === "ready" ? "Python ready" : s === "failed" ? "Python could not load. Try reloading the page." : "";
+    status.textContent = {
+      loading: "Loading Python (first time only)...",
+      slow: "Still loading. Slow Wi-Fi can take a few minutes.",
+      ready: "Python ready",
+      failed: "Python didn't load",
+    }[s] || "";
     status.dataset.state = s;
+    problem.replaceChildren();
+    if (s === "failed") problem.append(loadError(() => {
+      runBtn.focus({ preventScroll: true }); // Try again is about to go away
+      warmUp();
+    }));
   });
   const out = outputBox();
   const results = h("ul", { class: "checks", "aria-live": "polite" });
@@ -153,18 +204,19 @@ export function renderPythonLab(id, go) {
 
   async function go2(withChecks) {
     const submitted = revision;
-    runBtn.disabled = checkBtn.disabled = resetBtn.disabled = true;
-    const label = withChecks ? checkBtn : runBtn;
-    const old = label.textContent;
-    label.textContent = withChecks ? "Checking..." : "Running...";
-    const res = await runPython(ed.ta.value, withChecks ? lab.checks : "");
-    label.textContent = old;
-    runBtn.disabled = checkBtn.disabled = resetBtn.disabled = false;
+    const res = await locked(withChecks ? checkBtn : runBtn, [runBtn, checkBtn, resetBtn], withChecks ? "Checking..." : "Running...",
+      () => runPython(ed.ta.value, withChecks ? lab.checks : ""));
+    if (res.loadFailed) {
+      results.replaceChildren();
+      passBadge.hidden = true;
+      out.textContent = "Python didn't load, so your code hasn't run yet.";
+      return;
+    }
     if (submitted !== revision) {
       out.textContent = "Code changed. Run or check it again.";
       return;
     }
-    showResult(out, res);
+    showResult(out, res, "Your output");
     results.replaceChildren();
     if (withChecks) {
       if (res.err) {
@@ -199,6 +251,7 @@ export function renderPythonLab(id, go) {
     h("div", { class: "task" }, h("p", { class: "eyebrow" }, "Your task", already ? h("span", { class: "chip chip-ok" }, "Passed") : null), h("p", {}, lab.task)),
     h("div", { class: "editor-head" }, h("span", { class: "file" }, "main.py"), status),
     ed.el,
+    problem,
     h("div", { class: "row" }, runBtn, checkBtn, resetBtn),
     h("p", { class: "label" }, "Output"),
     out,
@@ -216,6 +269,6 @@ export function renderPythonLab(id, go) {
   lesson.querySelector("h1").after(jump(work, "Go to editor \u2193"));
   work.prepend(jump(lesson, "Back to lesson \u2191"));
   const view = h("div", { class: "split" }, lesson, work);
-  view.cleanup = () => { stop(); ed.stop(); };
+  view.cleanup = () => { stop(); example.stop(); mistake.stop(); ed.stop(); };
   return view;
 }

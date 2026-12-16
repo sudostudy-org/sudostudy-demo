@@ -8,13 +8,13 @@
 .aud .eyeline,.aud .readout,.aud summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:1rem;color:white;font-weight:700}
 .aud .eyeline span,.aud summary span{color:#ffbd9b;font-size:.92rem}
 .bits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 14px}
-.bits button{font:700 1.55rem Figtree,system-ui;color:#e3eaff;background:#0a1223;border:1px solid #465776;padding:12px 2px;border-radius:12px}
+.bits button{font:700 1.55rem Figtree,"Figtree Fallback",system-ui;color:#e3eaff;background:#0a1223;border:1px solid #465776;padding:12px 2px;border-radius:12px}
 .bits button span{display:block;font:600 1rem var(--code);margin-top:7px;color:#a8b8d2}
 .bits button[aria-pressed=true]{color:#9cf1db;border-color:#8ae7cb;background:#143d41}
 .bits button[aria-pressed=true] span{color:#9cf1db}
 .bits button:hover{border-color:white}
 .readout strong{color:#93f5d2}
-.reset{border:0;background:none;color:#eee;font:600 1rem Figtree,system-ui;min-height:44px;text-decoration:underline}
+.reset{border:0;background:none;color:#eee;font:600 1rem Figtree,"Figtree Fallback",system-ui;min-height:44px;text-decoration:underline}
 .examples{margin-top:16px}
 .examples details{border-top:1px solid #3b4a67}
 .examples summary{min-height:50px;cursor:pointer;justify-content:start;padding:8px 0}

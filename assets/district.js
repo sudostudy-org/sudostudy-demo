@@ -44,7 +44,7 @@ form.addEventListener('submit', async event => {
   }
   send.disabled = false;
 });
-form.hidden = false;
+send.disabled = false; // off in the page until this script can handle it
 
 // The page list is a sidebar on wide screens and folds away on narrow ones.
 const list = document.querySelector('.toc details');

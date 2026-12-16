@@ -15,7 +15,7 @@
 | **Intro to Computer Science in Python** | A full course for any high school student. Units 1 to 3 are built; web basics and data and AI are planned. Each unit has short lessons, auto-checked missions, a project with a rubric and a teacher guide. |
 | **Code Missions and Code Studio** | Guided split-view missions checked by really running the student's code, plus a browser editor for Python, JavaScript and web pages. |
 | **Teacher portal** | Classes with join codes, assigning missions, labs or whole units, due dates, review work, a gradebook and a "who is struggling" signal. |
-| **Live Quiz** | A class quiz game the teacher hosts on the projector. |
+| **Live Quiz** (planned) | A class quiz game the teacher hosts on the projector. Not in the classroom server yet. |
 | **Guided terminal labs and challenges** | Permissions, service failures, network diagnosis and an optional cybersecurity module (SSH hardening, server triage, a free-roam sandbox) in a simulated shell. |
 | **Private by design** | No ads, no tracking. Runs in the browser, built for school Chromebooks. |
 

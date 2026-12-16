@@ -4,10 +4,14 @@
 --code:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
 --mast:74px;
 }
+/* Stands in while Figtree downloads: Arial (or its twins on Chromebooks and Linux) scaled to the same width
+   and line height, so the text doesn't move when the real font arrives. */
+@font-face{font-family:"Figtree Fallback";src:local("Arial"),local("Arimo"),local("Liberation Sans");font-weight:300 599;size-adjust:100.8%;ascent-override:94.2%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Figtree Fallback";src:local("Arial Bold"),local("Arimo Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:96%;ascent-override:99%;descent-override:26%;line-gap-override:0%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--mast) + 14px)}
 
 /* ---------- header ---------- */
-.site{position:sticky;top:0;z-index:6;background:#0b101e;border-bottom:1px solid #293249;color:#f9fbff;font:600 1rem/1.35 Figtree,system-ui,sans-serif}
+.site{position:sticky;top:0;z-index:6;background:#0b101e;border-bottom:1px solid #293249;color:#f9fbff;font:600 1rem/1.35 Figtree,"Figtree Fallback",system-ui,sans-serif}
 .site [hidden]{display:none!important}
 .site .mast,.site .quick,.site #navigation{display:flex;align-items:center}
 .site .mast{width:min(92%,1200px);height:var(--mast);margin:auto;justify-content:space-between;gap:12px}
@@ -90,7 +94,7 @@ html:has(.sub){scroll-padding-top:64px}
 @media(max-width:350px){.site .mast{width:94%;gap:2px}.site .mark img{width:78px}.site .mobile-home,.site .signin,.site .wait{font-size:.875rem}.site .mobile-home,.site .signin{padding:0 5px}.site .wait{margin-left:3px;padding:0 9px}}
 
 /* ---------- footer ---------- */
-.site-foot{background:#0b101e;border-top:1px solid #293249;color:#a7b2ca;font:400 1rem/1.55 Figtree,system-ui,sans-serif;padding:30px 0}
+.site-foot{background:#0b101e;border-top:1px solid #293249;color:#a7b2ca;font:400 1rem/1.55 Figtree,"Figtree Fallback",system-ui,sans-serif;padding:30px 0}
 .foot-inner{width:88%;max-width:1200px;margin:auto}
 .foot-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 24px}
 .foot-links{display:flex;flex-wrap:wrap;gap:0 24px}

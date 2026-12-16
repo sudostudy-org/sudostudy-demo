@@ -10,7 +10,7 @@
   padding: 0;
   border: 0;
   background: var(--night);
-  font-family: Figtree, system-ui, sans-serif;
+  font-family: Figtree, "Figtree Fallback", system-ui, sans-serif;
 }
 .hero .container { width: 88%; max-width: 1200px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }

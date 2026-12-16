@@ -1,7 +1,7 @@
 * { box-sizing:border-box }
 [hidden],.hp { display:none !important }
 html { color-scheme:dark; background:#0b101e }
-body { margin:0; font: 1.125rem/1.55 Figtree,system-ui,sans-serif; color:#c5cde1 }
+body { margin:0; font: 1.125rem/1.55 Figtree,"Figtree Fallback",system-ui,sans-serif; color:#c5cde1 }
 h1,h2,h3,p,pre,ol { margin:0 }
 h1,h2,h3,.btn { color:#fafaff }
 h2 { font-size:clamp(2rem,3.5vw,3.2rem); letter-spacing:-.035em; line-height:1.08; margin-bottom:20px; text-wrap:balance }
@@ -45,7 +45,7 @@ pre { padding:24px 6% 14px; white-space:pre-wrap }
 b { color:#ffad85 }
 em { color:#bca7ff; font-style:normal }
 i,output { color:#8ae7cb; font-style:normal }
-.controls { display:flex; align-items:center; gap:18px; padding:0 6% 16px; font-size:.94rem }
+.controls { display:flex; align-items:center; gap:18px; padding:0 6% 16px; font-size:1rem }
 input[type=range] { width:100%; min-width:60px; flex:1; height:44px; cursor:pointer; accent-color:#ff837e }
 .more { display:grid; grid-template-columns:1fr 1fr; gap:5%; padding-bottom:74px }
 .more a,.resources a { display:flex; align-items:center; gap:20px; border-top:1px solid #323c55; padding:22px 4px; font-size:1.02rem }

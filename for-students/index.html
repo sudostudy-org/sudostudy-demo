@@ -18,11 +18,12 @@
   <meta name="theme-color" content="#0b101e">
   <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/classroom-home.css?v=5">
-  <link rel="stylesheet" href="../assets/sky.css?v=4">
-  <link rel="stylesheet" href="../assets/district.css?v=6">
-  <link rel="stylesheet" href="../assets/site-nav.css?v=3">
-  <link rel="stylesheet" href="../assets/audience.css?v=3">
+  <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/classroom-home.css?v=6">
+  <link rel="stylesheet" href="../assets/sky.css?v=5">
+  <link rel="stylesheet" href="../assets/district.css?v=7">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=4">
+  <link rel="stylesheet" href="../assets/audience.css?v=4">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -47,6 +48,7 @@
       </div>
     </div>
   </header>
+  <script src="../assets/site-nav.js?v=3"></script>
   <main id="content" class="aud">
   <section class="district-intro">
     <div class="container">
@@ -63,7 +65,7 @@
       <a class="link" href="../demo/#bits">Try the full binary lab</a></div>
     <div class="widget" id="binary" hidden>
       <div class="eyeline">Switch values <span>Target 9</span></div>
-      <div class="bits"><button type="button" aria-label="Value 8" aria-pressed="false" value="8">8<span>0</span></button><button type="button" aria-label="Value 4" aria-pressed="false" value="4">4<span>0</span></button><button type="button" aria-label="Value 2" aria-pressed="false" value="2">2<span>0</span></button><button type="button" aria-label="Value 1" aria-pressed="false" value="1">1<span>0</span></button></div>
+      <div class="bits" role="group" aria-label="Switches"><button type="button" aria-pressed="false" value="8">8<span aria-hidden="true">0</span></button><button type="button" aria-pressed="false" value="4">4<span aria-hidden="true">0</span></button><button type="button" aria-pressed="false" value="2">2<span aria-hidden="true">0</span></button><button type="button" aria-pressed="false" value="1">1<span aria-hidden="true">0</span></button></div>
       <div class="readout"><strong role="status">Total 0 of 9</strong><button type="button" class="reset">Reset</button></div>
     </div>
   </section>
@@ -101,7 +103,6 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/site-nav.js?v=3"></script>
   <script src="../assets/students.js?v=2"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ h1 span{color:var(--dot)}
 .toc{position:sticky;top:104px;align-self:start;max-height:calc(100dvh - 130px);overflow:auto;font-size:1rem}
 .toc summary{font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;color:#a6b4cf;list-style:none;pointer-events:none}
 .toc summary::-webkit-details-marker{display:none}
+@media(scripting:none){.toc summary{pointer-events:auto;cursor:pointer}#estimate{display:none}}
 .toc a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-left:2px solid #30394e;font-weight:550}
 .toc a[aria-current]{background:#1b263c;color:white;border-color:#ff776d;border-radius:0 7px 7px 0}
 .toc a:focus-visible{outline-offset:-3px}
