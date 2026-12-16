@@ -79,23 +79,25 @@ function renderTeachers() {
   // Made-up sample students; P = passed, a number = attempts so far on a lab not yet passed.
   const rows = [
     ["Student A", ["P", "P", "P", "P", "P", "P", "P"], ""],
-    ["Student B", ["P", "P", "P", 4, "", "P", ""], "Python 4: returns None (used print)"],
-    ["Student C", ["P", "P", 6, "", "", "", ""], "Python 3: loop stops one short"],
+    ["Student B", ["P", "P", "P", 4, "", "P", ""], "Python 4: returns None (used print)", "functions"],
+    ["Student C", ["P", "P", 6, "", "", "", ""], "Python 3: loop stops one short", "loops"],
     ["Student D", ["P", "P", "P", "P", 2, "P", "P"], ""],
-    ["Student E", ["P", 3, "", "", "", "P", ""], "Python 2: score of 60 prints Try again"],
+    ["Student E", ["P", 3, "", "", "", "P", ""], "Python 2: score of 60 prints Try again", "conditionals"],
     ["Student F", ["P", "P", "P", "P", "P", "P", 2], ""],
   ];
+  // Opens the lab the student is stuck in, so a teacher can see what the student sees.
+  const stuckLink = (stuck, lab) => h("a", { class: "stuck-link", href: "#python/" + lab }, stuck);
   const cell = (v) => v === "P" ? h("td", { class: "t-pass" }, "Passed") : v === "" ? h("td", { class: "t-none" }, "Not started") : h("td", { class: "t-try" }, v === 1 ? "1 try" : `${v} tries`);
   const table = h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Sample class progress" }, h("table", { class: "class-table" },
     h("caption", {}, "Sample class, made-up students"),
     h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Student"), labs.map((l) => h("th", { scope: "col" }, l)), h("th", { scope: "col" }, "Stuck on"))),
-    h("tbody", {}, rows.map(([name, cells, stuck]) => h("tr", {}, h("th", { scope: "row" }, name), cells.map(cell), h("td", { class: "t-stuck" }, stuck || "-")))),
+    h("tbody", {}, rows.map(([name, cells, stuck, lab]) => h("tr", {}, h("th", { scope: "row" }, name), cells.map(cell), h("td", { class: "t-stuck" }, stuck ? stuckLink(stuck, lab) : "-")))),
   ));
   const roster = h("div", { class: "roster" },
     h("p", {}, "Sample class · Select a student for lab details."),
-    rows.map(([name, cells, stuck]) => h("details", {},
+    rows.map(([name, cells, stuck, lab]) => h("details", {},
       h("summary", {}, name, h("span", {}, cells.filter(value => value === "P").length + " of " + labs.length + " passed")),
-      stuck ? h("p", {}, stuck) : null,
+      stuck ? h("p", {}, stuckLink(stuck, lab)) : null,
       h("dl", {}, cells.map((value, i) => h("div", {},
         h("dt", {}, labs[i]), h("dd", { class: value === "P" ? "t-pass" : value ? "t-try" : "t-none" },
           value === "P" ? "Passed" : value ? value + " tries" : "Not started")))))));
@@ -109,7 +111,7 @@ function renderTeachers() {
     h("section", { class: "pane" },
       h("p", { class: "eyebrow" }, "Sample class"),
       h("h1", {}, "Class progress"),
-      h("p", { class: "lead" }, "This sample shows which labs students passed, how many tries they made and where they need help."),
+      h("p", { class: "lead" }, "This sample shows which labs students passed, how many tries they made and where they need help. Select what a student is stuck on to try that lab yourself."),
       table, roster,
       h("h2", {}, "Classroom tools"),
       h("div", { class: "points" }, points.map(([t, d]) => h("div", { class: "point" }, h("h3", {}, t), h("p", {}, d)))),

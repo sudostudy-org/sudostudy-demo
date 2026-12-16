@@ -39,3 +39,8 @@
 .follow{margin-top:20px}
 
 #curriculum .links{margin-top:20px}#curriculum pre{background:#0a1223;padding:16px;margin:18px 0;border-radius:10px;font-size:.96rem}#curriculum .widget h3{margin-bottom:10px}#curriculum .widget{min-width:0;overflow-wrap:anywhere}
+
+.aud .aside .btn+h3{margin-top:26px}
+.aud .aside p+.btn{margin-top:14px}
+.aud #join{padding:70px 0}
+@media(max-width:720px){.aud #join{padding:50px 0}}

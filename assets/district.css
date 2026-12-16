@@ -75,3 +75,6 @@ th,td{padding:12px 8px}
 .mail{margin:16px 0 32px}
 @media(max-width:620px){#estimate label:has([type=email],[autocomplete=organization]){grid-column:1/-1}#estimate .submit-row .btn{flex:1 0 auto}}
 
+#estimate .also{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
+#estimate .also input{flex:none;width:20px;min-height:20px;height:20px;margin:0;padding:0;accent-color:#ff837e;cursor:pointer}
+.inline{color:var(--link);text-decoration:underline;text-underline-offset:4px;padding-block:13px}
