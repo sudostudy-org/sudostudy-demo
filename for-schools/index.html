@@ -21,7 +21,7 @@
   <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/classroom-home.css?v=7">
   <link rel="stylesheet" href="../assets/sky.css?v=6">
-  <link rel="stylesheet" href="../assets/district.css?v=7">
+  <link rel="stylesheet" href="../assets/district.css?v=8">
   <link rel="stylesheet" href="../assets/site-nav.css?v=5">
 </head>
 <body>
@@ -64,7 +64,7 @@
         <section id="status">
           <h2>Pilot overview</h2>
           <div class="timeline">
-            <div><h3>Try it today</h3><p>Sign in with Google to try a mission and give feedback on fictional student work.</p></div>
+            <div><h3>Try the demo</h3><p>Sign in with Google to try a mission and give feedback on fictional student work.</p></div>
             <div><h3>Spring 2027 pilot</h3><p>We’re planning a pilot in one to three Illinois classrooms. Before students join, the classroom server must be ready and the district must sign a data privacy agreement.</p></div>
           </div>
         </section>
@@ -88,7 +88,7 @@
           <dl class="fs-terms">
             <div><dt>Who counts</dt><dd>Students enrolled on day 15 of the semester, plus teachers with at least one class. Students added after day 15 are free for the rest of that semester.</dd></div>
             <div><dt>How you pay</dt><dd>We send an invoice, due 30 days from the invoice date. ACH or check by default. Card is accepted for orders under $1,000; orders of $1,000 or more are paid by ACH or check against a purchase order. District purchase orders are accepted.</dd></div>
-            <div><dt>Refunds</dt><dd>Full refund if the district cancels within 30 days of the start date. After that, refunds are given if SudoStudy fails to provide the service or breaches the agreement.</dd></div>
+            <div><dt>Refunds</dt><dd>Full refund if the district cancels within 14 days of the start date. After that, refunds are given if SudoStudy fails to provide the service or breaches the agreement.</dd></div>
             <div><dt>Renewals</dt><dd>No automatic renewals. Each semester or year is a new order.</dd></div>
             <div><dt>Changes to terms</dt><dd>30 days' written notice. We never reduce privacy or security protections without the district's agreement, and a signed data privacy agreement takes priority over our standard terms.</dd></div>
           </dl>
@@ -96,48 +96,32 @@
 
         <section id="privacy" class="fs-section">
           <h2>Student privacy</h2>
-          <div class="fs-group">
-            <h3 class="fs-tag fs-now">Today</h3>
-            <ul class="fs-list">
-              <li>No ads, and we never sell student data.</li>
-              <li>No student data is sent to any AI service. We use made-up data during development.</li>
-            </ul>
-          </div>
-          <div class="fs-group">
-            <h3 class="fs-tag fs-pilot">Pilot commitments</h3>
-            <ul class="fs-list">
-              <li>Built for grades 9 to 12. Our terms are for students 13 and older; any younger student uses SudoStudy only with the school's authorization.</li>
-              <li>Students and teachers sign in only with their school Google account (Microsoft sign-in is planned). There are no SudoStudy passwords.</li>
-              <li>We use an account ID, school email address and display name to identify each person.</li>
-              <li>We store final submissions so teachers can grade them. For practice attempts we store counts, such as how many tries, not what the student typed.</li>
-              <li>Student data is kept while the district's contract is active. It is deleted within 30 days of the contract ending or of a district request, after the district has exported grades. Security logs are kept 90 days and database backups 7 days.</li>
-              <li>The district signs the data privacy agreement. We use the Illinois National Data Privacy Agreement (IL-NDPA) and sign it before any student data is shared.</li>
-            </ul>
-          </div>
+          <ul class="fs-list" role="list">
+            <li>No ads, and we never sell student data.</li>
+            <li>No student data is sent to any AI service. We use made-up data during development.</li>
+            <li>Built for grades 9 to 12. Our terms are for students 13 and older; any younger student uses SudoStudy only with the school's authorization.</li>
+            <li>Students and teachers sign in only with their school Google account (Microsoft sign-in is planned). There are no SudoStudy passwords.</li>
+            <li>We use an account ID, school email address and display name to identify each person.</li>
+            <li>We store final submissions so teachers can grade them. For practice attempts we store counts, such as how many tries, not what the student typed.</li>
+            <li>Student data is kept while the district's contract is active. It is deleted within 30 days of the contract ending or of a district request, after the district has exported grades. Security logs are kept 90 days and database backups 7 days.</li>
+            <li>The district signs the data privacy agreement. We use the Illinois National Data Privacy Agreement (IL-NDPA) and sign it before any student data is shared.</li>
+          </ul>
         </section>
 
         <section id="security" class="fs-section">
           <h2>Security</h2>
-          <div class="fs-group">
-            <h3 class="fs-tag fs-pilot">Pilot commitments</h3>
-            <ul class="fs-list">
-              <li>Hosted on Google Cloud. Data is encrypted in transit and at rest.</li>
-              <li>Each school's data is kept separate, and the server checks every request against the user's school and role. Teachers see only their own classes.</li>
-              <li>Answer keys are served only to teachers, and grades are checked on the server.</li>
-              <li>If we confirm a breach affecting your students, we notify the district within 72 hours, or sooner if your agreement requires it.</li>
-              <li>We aim to align our security program with the NIST Cybersecurity Framework. We are not certified against it, and we do not hold SOC 2 or ISO 27001.</li>
-            </ul>
-          </div>
+          <ul class="fs-list" role="list">
+            <li>Hosted on Google Cloud. Data is encrypted in transit and at rest.</li>
+            <li>Each school's data is kept separate, and the server checks every request against the user's school and role. Teachers see only their own classes.</li>
+            <li>Answer keys are served only to teachers, and grades are checked on the server.</li>
+            <li>If we confirm a breach affecting your students, we notify the district within 72 hours, or sooner if your agreement requires it.</li>
+            <li>We aim to align our security program with the NIST Cybersecurity Framework. We are not certified against it, and we do not hold SOC 2 or ISO 27001.</li>
+          </ul>
         </section>
 
         <section id="accessibility" class="fs-section">
           <h2>Accessibility</h2>
-          <div class="fs-group">
-            <h3 class="fs-tag fs-pilot">Pilot commitment</h3>
-            <ul class="fs-list">
-              <li>Our target is WCAG 2.1 AA for the full teacher and student experience, including labs. We test with a keyboard, a screen reader and automated tools, and share the results with districts on request.</li>
-            </ul>
-          </div>
+          <p>Our target is WCAG 2.1 AA for the full teacher and student experience, including labs. We test with a keyboard, a screen reader and automated tools, and share the results with districts on request.</p>
         </section>
 
         <section id="providers" class="fs-section">
@@ -155,12 +139,7 @@
 
         <section id="support" class="fs-section">
           <h2>Contact SudoStudy</h2>
-          <div class="fs-group">
-            <h3 class="fs-tag fs-now">Today</h3>
-            <ul class="fs-list">
-              <li>Email <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>. We reply within one school day. Security incidents are handled right away.</li>
-            </ul>
-          </div>
+          <p>Email <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>. We reply within one school day. Security incidents are handled right away.</p>
         </section>
 
         <section id="documents" class="fs-section">
