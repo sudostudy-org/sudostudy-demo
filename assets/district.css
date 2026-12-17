@@ -79,3 +79,9 @@ th,td{padding:12px 8px}
 .notice .policy section:last-child{border:0}
 @media(max-width:620px){.notice{padding-top:30px}}
 .fs-table :is(th,td):first-child{white-space:nowrap}
+
+/* The demo can open the pilot contact panel in its light theme. */
+#pilot-light{scroll-margin-top:9rem}
+.policy #support:has(#pilot-light:target){background:#f6f8ff;color:#1e2941;padding:clamp(16px,3vw,32px);border-radius:18px}
+#support:has(#pilot-light:target) :is(h2,p){color:inherit}
+#support:has(#pilot-light:target) a{color:#234c9c}
